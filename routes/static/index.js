@@ -4,9 +4,9 @@
 //   app.use('/', require('./static/index.js'))
 // Internal mounting:
 //   router.use('/', require('./static.render.js'));
-//   router.use('/api', require('./static.apis.js'));   // contact + public stats — not implemented yet
+//   router.use('/api', require('./static.apis.js'));
 // Authentication: none — every page and endpoint of this module is public (guest accessible).
-// Status: the RENDER routes are live; the JSON API routes below are documentation only.
+// Status: both the RENDER routes and the JSON API routes are live.
 // ==========================================
 
 // ==========================================
@@ -47,5 +47,6 @@
 const router = require("express").Router();
 
 router.use('/', require('./static.render.js'));
+router.use('/api', require('./static.apis.js'));
 
 module.exports = router;

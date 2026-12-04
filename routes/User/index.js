@@ -26,7 +26,6 @@
 // Requires authentication (any role).
 // View file: views/patient/settings.ejs (rendered with pageTitle = 'الإعدادات').
 
-
 // ==========================================
 // API ROUTES (JSON)
 // ==========================================
@@ -90,3 +89,7 @@
 // - The status stays pending until the admin decision.
 // Status: the controller currently returns 501 Not Implemented — the doctor-verification design is pending.
 // Requires authentication (patient role).
+const router = require("express").Router();
+router.use("/api/user", require("./User.apis.js"));
+router.use("/user", require("./User.render.js"));
+module.exports = router;

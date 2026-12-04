@@ -6,7 +6,7 @@
 //   router.use('/api/patient', require('./patient.apis.js'));
 //   router.use('/patient',     require('./patient.render.js'));
 // Authentication: auth middleware (JWT via 'session_token' cookie) + roles('patient')
-// Status: the RENDER routes are live (patient.render.js); the JSON API routes below are still documentation only.
+// Status: both the RENDER routes and the JSON API routes are live.
 // ==========================================
 
 // ==========================================
@@ -259,5 +259,5 @@
 // ==========================================
 const router = require('express').Router();
 router.use('/patient', require('./patient.render.js'));
-// router.use('/api/patient', require('./patient.apis.js'));   // enable when patient.apis.js is implemented
+router.use('/api/patient', require('./patient.apis.js'));
 module.exports = router;
