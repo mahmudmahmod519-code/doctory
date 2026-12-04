@@ -5,6 +5,8 @@
 
 **Stack:** Node.js · Express.js 5 · MongoDB (Mongoose) · EJS (SSR) · Flutter (planned)
 
+> **Current status (2026-12-04):** **56 EJS pages render live** and can be reviewed with `?mock=1`. Backend APIs are partial — only `/api/user/*` is live; auth, booking, patient, doctor and admin APIs are documented only. For exact run steps, test credentials, live routes and tester scenarios, see **[docs/TESTER_GUIDE.md](docs/TESTER_GUIDE.md)**. Some older sections below still describe the initial skeleton and are outdated.
+
 ---
 
 ## 📖 Table of Contents

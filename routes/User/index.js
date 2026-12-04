@@ -90,3 +90,11 @@
 // - The status stays pending until the admin decision.
 // Status: the controller currently returns 501 Not Implemented — the doctor-verification design is pending.
 // Requires authentication (patient role).
+
+// ==========================================
+// MOUNTING (live)
+// ==========================================
+const router = require('express').Router();
+router.use('/api/user', require('./User.apis.js'));
+router.use('/user', require('./User.render.js'));
+module.exports = router;
