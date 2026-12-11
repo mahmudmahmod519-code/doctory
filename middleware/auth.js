@@ -2,7 +2,7 @@ const asyncHandler = require('../utils/asyncHandler');
 const ApiError = require('../utils/ApiError');
 const User = require('../models/User.entity');
 const authService = require('../services/auth.service');
-const { ACCESS_COOKIE, TWO_FACTOR_COOKIE, getCookie } = require('../controllers/auth.cookies');
+const { ACCESS_COOKIE, TWO_FACTOR_COOKIE, getCookie } = require('../logicModels/auth/auth.cookies');
 
 // Reads the access token from the HTTP-only cookie, or from a Bearer header (API clients)
 const getAccessToken = (req) => {

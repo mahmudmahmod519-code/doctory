@@ -1,7 +1,7 @@
 // API routes (JSON). Mount at /api/auth.
 const express = require('express');
 
-const controller = require('../../controllers/auth.controller');
+const controller = require('../../logicModels/auth/auth.controller');
 const { protect, twoFactorContext } = require('../../middleware/auth');
 const {
   registerSchema,
