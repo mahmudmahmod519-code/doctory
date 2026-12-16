@@ -1,1 +1,14 @@
-<!-- TODO: implement patient sidebar view -->
+<%# Patient sidebar. Locals: active — dashboard | queue | doctors | bookings | history | notifications | settings %>
+<%- include('_sidebar-shell', {
+  portal: 'بوابة المريض', active: (typeof active !== 'undefined' ? active : ''),
+  items: [
+    { key: 'dashboard',     href: '/patient/dashboard',       icon: 'dashboard',       label: 'لوحة التحكم' },
+    { key: 'queue',         href: '/patient/waiting-queue',   icon: 'hourglass_top',   label: 'قائمة الانتظار الحية', live: true },
+    { key: 'doctors',       href: '/doctors',                 icon: 'calendar_add_on', label: 'حجز موعد جديد' },
+    { key: 'bookings',      href: '/patient/bookings',        icon: 'event_note',      label: 'حجوزاتي' },
+    { key: 'history',       href: '/patient/medical-history', icon: 'clinical_notes',  label: 'السجل الطبي' },
+    { key: 'notifications', href: '/patient/notifications',   icon: 'notifications',   label: 'الإشعارات', badge: true },
+    { key: 'settings',      href: '/user/settings',           icon: 'manage_accounts', label: 'الإعدادات والملف الشخصي' }
+  ],
+  note: { icon: 'verified_user', title: 'بياناتك الطبية مشفّرة', text: 'لا يطّلع على سجلك إلا أنت والطبيب المعالج.' }
+}) %>
