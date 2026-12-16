@@ -12,6 +12,7 @@
     "migrate": "node scripts/migrate.js",
     "migrate:revert": "node scripts/migrate.js --revert",
     "seed": "node scripts/seed.js",
+    "session": "node scripts/dev-session.js",
     "lint": "echo \"Linter not configured yet\" && exit 0",
     "test": "jest",
     "test:unit": "jest test/unit",

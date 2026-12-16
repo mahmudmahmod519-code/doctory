@@ -78,9 +78,9 @@
     "semantic_hash": ""
   },
   "logicModels/DoctorPortfolio/DoctorPortfolio.render.js": {
-    "mtime": 1792334644.78362,
-    "seen": 1794599767.9622169,
-    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "mtime": 1795346751.1672587,
+    "seen": 1796398567.882379,
+    "ast_hash": "e363865fe2af1339b6021f0351ee2b21",
     "semantic_hash": ""
   },
   "logicModels/DoctorWork/DoctorWork.controller.js": {
@@ -150,9 +150,9 @@
     "semantic_hash": ""
   },
   "logicModels/admin/admin.render.js": {
-    "mtime": 1792334154.0848465,
-    "seen": 1794599767.9622376,
-    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "mtime": 1795348360.7327428,
+    "seen": 1796398567.882624,
+    "ast_hash": "d1681f0db704a4944500f1e7ea65b77d",
     "semantic_hash": ""
   },
   "logicModels/auth/auth.controller.js": {
@@ -162,9 +162,9 @@
     "semantic_hash": ""
   },
   "logicModels/auth/auth.render.js": {
-    "mtime": 1792334154.0848465,
-    "seen": 1794599767.962241,
-    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "mtime": 1795346751.509048,
+    "seen": 1796398567.8826482,
+    "ast_hash": "e6b13dbbd10a7302fc97c7eb7b3a245d",
     "semantic_hash": ""
   },
   "logicModels/doctor/doctor.controller.js": {
@@ -174,9 +174,9 @@
     "semantic_hash": ""
   },
   "logicModels/doctor/doctor.render.js": {
-    "mtime": 1792334154.0848465,
-    "seen": 1794599767.9622445,
-    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "mtime": 1795347642.0724328,
+    "seen": 1796398567.8826723,
+    "ast_hash": "20ab175f60bf02ab4f9a3d9e7ec2b40f",
     "semantic_hash": ""
   },
   "logicModels/errors/error.render.js": {
@@ -204,9 +204,9 @@
     "semantic_hash": ""
   },
   "logicModels/patient/patient.render.js": {
-    "mtime": 1792334154.0848465,
-    "seen": 1794599767.962253,
-    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "mtime": 1795346751.8522663,
+    "seen": 1796398567.8827627,
+    "ast_hash": "e33afa061417a68b5d9e0f02d453967e",
     "semantic_hash": ""
   },
   "logicModels/static/static.render.js": {
@@ -222,9 +222,9 @@
     "semantic_hash": ""
   },
   "middleware/helmet.js": {
-    "mtime": 1792525251.0571167,
-    "seen": 1794599767.962258,
-    "ast_hash": "f2c9130a4049581a50cc71c3266e6295",
+    "mtime": 1795346752.4092724,
+    "seen": 1796398567.8828075,
+    "ast_hash": "3c5f590f7216a11656c6dffafd5c6690",
     "semantic_hash": ""
   },
   "middleware/roles.js": {
@@ -312,9 +312,9 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1793971652.4438112,
-    "seen": 1794599767.9622855,
-    "ast_hash": "02b705810429f0e2da8177d69496b947",
+    "mtime": 1796398276.6841722,
+    "seen": 1796398567.883315,
+    "ast_hash": "8b9253140a772e96a584c8f64ea7a26c",
     "semantic_hash": ""
   },
   "routes/Booking/Booking.apis.js": {
@@ -330,9 +330,9 @@
     "semantic_hash": ""
   },
   "routes/Booking/index.js": {
-    "mtime": 1795345908.8089871,
-    "seen": 1795346451.3841946,
-    "ast_hash": "de57e8baacb103b34d9d2f15f0599400",
+    "mtime": 1795346966.8431108,
+    "seen": 1796398567.8833728,
+    "ast_hash": "4d07d3e52737abc305fc27d749a40779",
     "semantic_hash": ""
   },
   "routes/BookingItem/BookingItem.apis.js": {
@@ -378,15 +378,15 @@
     "semantic_hash": ""
   },
   "routes/DoctorPortfolio/DoctorPortfolio.render.js": {
-    "mtime": 1792334571.0617526,
-    "seen": 1794599767.9623094,
-    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "mtime": 1795346754.7218301,
+    "seen": 1796398567.8835266,
+    "ast_hash": "ca0ab2e69e60b88546755011438bdbe4",
     "semantic_hash": ""
   },
   "routes/DoctorPortfolio/index.js": {
-    "mtime": 1795345908.8099873,
-    "seen": 1795346451.3843591,
-    "ast_hash": "54c1a923481c6d8546af848dbece0e66",
+    "mtime": 1795348527.0977783,
+    "seen": 1796398567.8835285,
+    "ast_hash": "9b757997347e1c546422319087d04ddc",
     "semantic_hash": ""
   },
   "routes/DoctorWork/DoctorWork.apis.js": {
@@ -420,9 +420,9 @@
     "semantic_hash": ""
   },
   "routes/Notification/index.js": {
-    "mtime": 1794597253.787332,
-    "seen": 1794599767.962321,
-    "ast_hash": "b98b12e30e4234848eea797a2385cff8",
+    "mtime": 1795347643.934985,
+    "seen": 1796398567.8836432,
+    "ast_hash": "316f15e4b900dc5366252e379db1cb3c",
     "semantic_hash": ""
   },
   "routes/Report/Report.apis.js": {
@@ -474,9 +474,9 @@
     "semantic_hash": ""
   },
   "routes/User/index.js": {
-    "mtime": 1794597880.9300597,
-    "seen": 1794599767.962337,
-    "ast_hash": "b3876a6445109f160362811290733980",
+    "mtime": 1796398101.6322894,
+    "seen": 1796398567.883823,
+    "ast_hash": "7c3219ae4171d39e5b68eb8b614fa80d",
     "semantic_hash": ""
   },
   "routes/admin/admin.apis.js": {
@@ -486,15 +486,15 @@
     "semantic_hash": ""
   },
   "routes/admin/admin.render.js": {
-    "mtime": 1792334154.0848465,
-    "seen": 1794599767.9623415,
-    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "mtime": 1795348360.207944,
+    "seen": 1796398567.8838463,
+    "ast_hash": "79af06b5bcd41b2ca216623fbf9cef40",
     "semantic_hash": ""
   },
   "routes/admin/index.js": {
-    "mtime": 1795345928.848209,
-    "seen": 1795346451.3846765,
-    "ast_hash": "0a4041127b401cb5f8affcea779bfb91",
+    "mtime": 1795348359.8109396,
+    "seen": 1796398567.883848,
+    "ast_hash": "a7a6779f4beb826e37f9a19837ba84a6",
     "semantic_hash": ""
   },
   "routes/auth/auth.apis.js": {
@@ -504,15 +504,15 @@
     "semantic_hash": ""
   },
   "routes/auth/auth.render.js": {
-    "mtime": 1792334154.0848465,
-    "seen": 1794599767.9623466,
-    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "mtime": 1795346755.4233055,
+    "seen": 1796398567.883871,
+    "ast_hash": "0e72956bda0f48c81da2be36c1d53895",
     "semantic_hash": ""
   },
   "routes/auth/index.js": {
-    "mtime": 1795345908.8099873,
-    "seen": 1795346451.384721,
-    "ast_hash": "72a95d8c98d71845e960cc6d58e40ec7",
+    "mtime": 1795348526.4010193,
+    "seen": 1796398567.8838723,
+    "ast_hash": "c4968ddab16e1df00eba2d706f2396d3",
     "semantic_hash": ""
   },
   "routes/doctor/doctor.apis.js": {
@@ -522,15 +522,15 @@
     "semantic_hash": ""
   },
   "routes/doctor/doctor.render.js": {
-    "mtime": 1792334154.0848465,
-    "seen": 1794599767.9623516,
-    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "mtime": 1795347645.7326455,
+    "seen": 1796398567.8838954,
+    "ast_hash": "0635526555278b361cbef24df7a67b34",
     "semantic_hash": ""
   },
   "routes/doctor/index.js": {
-    "mtime": 1795345928.904855,
-    "seen": 1795346451.3847659,
-    "ast_hash": "1e09372a003cd9c8c1b3b2fb6bf5610d",
+    "mtime": 1795348525.9999604,
+    "seen": 1796398567.8838968,
+    "ast_hash": "4332b6a4407f0a13efc103c6b53f6298",
     "semantic_hash": ""
   },
   "routes/errors/index.js": {
@@ -540,15 +540,15 @@
     "semantic_hash": ""
   },
   "routes/index.js": {
-    "mtime": 1793971652.444962,
-    "seen": 1794599767.9623575,
-    "ast_hash": "13a8f2de7e4ebfeda7768c8b4e527442",
+    "mtime": 1795347646.4430988,
+    "seen": 1796398567.8839202,
+    "ast_hash": "1d6096844e283c27a1070c9f106fe03b",
     "semantic_hash": ""
   },
   "routes/patient/index.js": {
-    "mtime": 1795345908.9149883,
-    "seen": 1795346451.384812,
-    "ast_hash": "00f7586909c66d8576225d7d17702723",
+    "mtime": 1795348526.74747,
+    "seen": 1796398567.8839214,
+    "ast_hash": "457bee421118ebdcb00466494c259932",
     "semantic_hash": ""
   },
   "routes/patient/patient.apis.js": {
@@ -558,15 +558,15 @@
     "semantic_hash": ""
   },
   "routes/patient/patient.render.js": {
-    "mtime": 1792334154.0848465,
-    "seen": 1794599767.9623632,
-    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "mtime": 1795346756.8648398,
+    "seen": 1796398567.883945,
+    "ast_hash": "01ff84de28bbd17a8c037aa5ed2b7647",
     "semantic_hash": ""
   },
   "routes/static/index.js": {
-    "mtime": 1792330649.6539788,
-    "seen": 1794599767.9623647,
-    "ast_hash": "234a6c3c0393fd5736cb3ece31938f58",
+    "mtime": 1795346968.8876517,
+    "seen": 1796398567.8839462,
+    "ast_hash": "1e6badb67cab492122855fcef0003e1c",
     "semantic_hash": ""
   },
   "routes/static/static.render.js": {
@@ -744,159 +744,159 @@
     "semantic_hash": ""
   },
   "views/admin/bookings/details.ejs": {
-    "mtime": 1792527139.871499,
-    "seen": 1794599767.9624157,
-    "ast_hash": "c336e1079aa97cf3bb59a45c575e2437",
+    "mtime": 1795347982.7587953,
+    "seen": 1796398567.8846881,
+    "ast_hash": "96076fe90c61d95ff963e43c04e78402",
     "semantic_hash": ""
   },
   "views/admin/bookings/list.ejs": {
-    "mtime": 1792527139.8644989,
-    "seen": 1794599767.9624171,
-    "ast_hash": "1f54cbfbe6028b368655ee36a429438f",
+    "mtime": 1795347982.3067904,
+    "seen": 1796398567.8846893,
+    "ast_hash": "af67d1ee6c5df748e9ec60fbc6bd2873",
     "semantic_hash": ""
   },
   "views/admin/dashboard.ejs": {
-    "mtime": 1792527139.7954981,
-    "seen": 1794599767.962419,
-    "ast_hash": "142824d9e4fdeb3c43974bf7332d7fbd",
+    "mtime": 1795347986.4459727,
+    "seen": 1796398567.8846908,
+    "ast_hash": "c545f05f0047b53d78aca0f15f732bad",
     "semantic_hash": ""
   },
   "views/admin/deletion-requests.ejs": {
-    "mtime": 1792527139.9014993,
-    "seen": 1794599767.9624205,
-    "ast_hash": "61dcd9fd8664b626ca1be0dbed657e79",
+    "mtime": 1795347648.5115805,
+    "seen": 1796398567.884692,
+    "ast_hash": "7e1630210d30ce2595588195af988782",
     "semantic_hash": ""
   },
   "views/admin/doctors/list.ejs": {
-    "mtime": 1792527139.8184984,
-    "seen": 1794599767.9624224,
-    "ast_hash": "229f655864e4ac25a60a8b2340cac6d1",
+    "mtime": 1795347983.168801,
+    "seen": 1796398567.8846958,
+    "ast_hash": "d5dc6826e17b5b0b10c8751e6083b36b",
     "semantic_hash": ""
   },
   "views/admin/doctors/profile.ejs": {
-    "mtime": 1792527139.8274984,
-    "seen": 1794599767.9624238,
-    "ast_hash": "124402a4e39dda028a07a0a77bdb83f4",
+    "mtime": 1795347983.5784154,
+    "seen": 1796398567.8846974,
+    "ast_hash": "acd8a99cd21f5142ece5e8c311b1693e",
     "semantic_hash": ""
   },
   "views/admin/doctors/verification-details.ejs": {
-    "mtime": 1792527139.8124983,
-    "seen": 1794599767.9624257,
-    "ast_hash": "d11d6ff4fc3d045bd9da383a4f72d1bd",
+    "mtime": 1795347984.390734,
+    "seen": 1796398567.8846984,
+    "ast_hash": "4aa743d0cbfda90baf832c434225e5b8",
     "semantic_hash": ""
   },
   "views/admin/doctors/verification-list.ejs": {
-    "mtime": 1792527139.8034983,
-    "seen": 1794599767.9624274,
-    "ast_hash": "140a6b2d27b1a0cd46786fd075c82043",
+    "mtime": 1795347983.988579,
+    "seen": 1796398567.8846996,
+    "ast_hash": "7b7a3a78cc5a7382e1803d84aff0fadc",
     "semantic_hash": ""
   },
   "views/admin/patients/list.ejs": {
-    "mtime": 1792527139.835954,
-    "seen": 1794599767.962429,
-    "ast_hash": "641ca87d9b8ef9df497843358063c35e",
+    "mtime": 1795347984.8068178,
+    "seen": 1796398567.8847036,
+    "ast_hash": "7ddd53c770c10260c5fdbfdc7ab649b9",
     "semantic_hash": ""
   },
   "views/admin/patients/profile.ejs": {
-    "mtime": 1792527139.8424988,
-    "seen": 1794599767.9624307,
-    "ast_hash": "6945c1b0b1f47974254fd243c2c7e202",
+    "mtime": 1795347985.2173781,
+    "seen": 1796398567.884705,
+    "ast_hash": "ffa4f3d8edbf933fbd451138a1664f61",
     "semantic_hash": ""
   },
   "views/admin/services.ejs": {
-    "mtime": 1792527139.8874993,
-    "seen": 1794599767.9624329,
-    "ast_hash": "58cd86983c637cc1799c6d87b0c5e6d2",
+    "mtime": 1795347650.955956,
+    "seen": 1796398567.8847063,
+    "ast_hash": "50780916a81299849bd0c6e6bfcb5e9e",
     "semantic_hash": ""
   },
   "views/admin/users/details.ejs": {
-    "mtime": 1792527139.857499,
-    "seen": 1794599767.9624345,
-    "ast_hash": "937cf735af2a3fca6dd937871faf659e",
+    "mtime": 1795347986.036114,
+    "seen": 1796398567.88471,
+    "ast_hash": "8afc502f610453a622a23048d381d480",
     "semantic_hash": ""
   },
   "views/admin/users/list.ejs": {
-    "mtime": 1792527139.8484988,
-    "seen": 1794599767.9624367,
-    "ast_hash": "3f0d8a4ca07dd80750a820072e827dd0",
+    "mtime": 1795347985.6268268,
+    "seen": 1796398567.8847115,
+    "ast_hash": "011b93da0792b9a000c44282350a7e79",
     "semantic_hash": ""
   },
   "views/admin/waiting-list.ejs": {
-    "mtime": 1792527139.8794992,
-    "seen": 1794599767.962438,
-    "ast_hash": "ab347945f350bdc1608adf316d1a30fd",
+    "mtime": 1795347652.2196145,
+    "seen": 1796398567.8847127,
+    "ast_hash": "1080386cad075bcb6e7ffc083c7f2059",
     "semantic_hash": ""
   },
   "views/auth/2fa-verify.ejs": {
-    "mtime": 1792527139.600496,
-    "seen": 1794599767.96244,
-    "ast_hash": "194acee3dfb6035b52e59aa555e2511f",
+    "mtime": 1795346757.3103263,
+    "seen": 1796398567.8847141,
+    "ast_hash": "f9e8893c4d0b0dd4e34d9b12afbe3795",
     "semantic_hash": ""
   },
   "views/auth/email-verification.ejs": {
-    "mtime": 1792527139.610496,
-    "seen": 1794599767.9624417,
-    "ast_hash": "640067c33701edfd06c4216797cf91fc",
+    "mtime": 1795346757.6714795,
+    "seen": 1796398567.8847153,
+    "ast_hash": "168f20a7c6a4666e43fae85ed1ddd634",
     "semantic_hash": ""
   },
   "views/auth/forgot-password.ejs": {
-    "mtime": 1792527139.5854957,
-    "seen": 1794599767.9624436,
-    "ast_hash": "6e36f57b0f57714dc064ff862251e14b",
+    "mtime": 1795346758.0417185,
+    "seen": 1796398567.8847167,
+    "ast_hash": "3433897262895998aba9d8475613ace0",
     "semantic_hash": ""
   },
   "views/auth/login.ejs": {
-    "mtime": 1792527139.5634956,
-    "seen": 1794599767.9624453,
-    "ast_hash": "dc55ed5e95c357311efbd56a8e2d3cd9",
+    "mtime": 1795347653.0307703,
+    "seen": 1796398567.884718,
+    "ast_hash": "920646f51c3c16c4a858d95f731fea34",
     "semantic_hash": ""
   },
   "views/auth/register-doctor.ejs": {
-    "mtime": 1793977321.814741,
-    "seen": 1794599767.9624472,
-    "ast_hash": "c7159780466e9d96cfb5813d3102d4a3",
+    "mtime": 1795346758.7810442,
+    "seen": 1796398567.8847191,
+    "ast_hash": "556612734eb83316d7245c317c58d133",
     "semantic_hash": ""
   },
   "views/auth/register-patient.ejs": {
-    "mtime": 1793977324.6037722,
-    "seen": 1794599767.9624488,
-    "ast_hash": "4b0f83b823761a9ba7313507ca550551",
+    "mtime": 1795346759.1172793,
+    "seen": 1796398567.8847203,
+    "ast_hash": "44d3894fbbcb0fe3adda48b52ef7f95d",
     "semantic_hash": ""
   },
   "views/auth/reset-password.ejs": {
-    "mtime": 1793977341.0044339,
-    "seen": 1794599767.9624507,
-    "ast_hash": "d3b82484eb59391e79d7a2f908dd70dd",
+    "mtime": 1795346759.4627442,
+    "seen": 1796398567.8847215,
+    "ast_hash": "5199c83b56622bbcd2d929e0ac986b62",
     "semantic_hash": ""
   },
   "views/auth/signup-options.ejs": {
-    "mtime": 1793977327.8728092,
-    "seen": 1794599767.9624524,
-    "ast_hash": "a9b3b292f6c0e1c2913c4fb7dd711eb7",
+    "mtime": 1795346759.8115377,
+    "seen": 1796398567.8847227,
+    "ast_hash": "3ef234239f9c5eb1f42dae7d5cc035d4",
     "semantic_hash": ""
   },
   "views/doctor/booking-details.ejs": {
-    "mtime": 1792527139.7424977,
-    "seen": 1794599767.9624543,
-    "ast_hash": "c336e1079aa97cf3bb59a45c575e2437",
+    "mtime": 1795347653.4377563,
+    "seen": 1796398567.884724,
+    "ast_hash": "0d2e4d341258d6c2ac029565996cc12a",
     "semantic_hash": ""
   },
   "views/doctor/bookings-pending.ejs": {
-    "mtime": 1792527139.7344975,
-    "seen": 1794599767.9624557,
-    "ast_hash": "0282b2ae500fbea50bd1bab821eb23d2",
+    "mtime": 1795347654.0529842,
+    "seen": 1796398567.8847256,
+    "ast_hash": "75f5327b45b2354898841f6626d15651",
     "semantic_hash": ""
   },
   "views/doctor/clinical-summary.ejs": {
-    "mtime": 1792527139.7574978,
-    "seen": 1794599767.9624577,
-    "ast_hash": "567387a13fef1e7d8a90fbe29ca58c8d",
+    "mtime": 1795347654.3806987,
+    "seen": 1796398567.8847268,
+    "ast_hash": "2ddf5f0f8849d2d5bd0af00867eeb75a",
     "semantic_hash": ""
   },
   "views/doctor/dashboard.ejs": {
-    "mtime": 1792527139.7274973,
-    "seen": 1794599767.9624593,
-    "ast_hash": "8bfae130d36141f4b6797501a7e7d1b9",
+    "mtime": 1795347654.770145,
+    "seen": 1796398567.884728,
+    "ast_hash": "2b971d8cbc5b757d7b26b40fc6686960",
     "semantic_hash": ""
   },
   "views/doctor/diagnosis-editor.ejs": {
@@ -924,81 +924,81 @@
     "semantic_hash": ""
   },
   "views/doctor/verification-status.ejs": {
-    "mtime": 1792527139.781498,
-    "seen": 1794599767.962468,
-    "ast_hash": "b63e5c60152044a180010d4f76947de1",
+    "mtime": 1795347656.786616,
+    "seen": 1796398567.884825,
+    "ast_hash": "b495d6b5bf92a5be944378f99c174106",
     "semantic_hash": ""
   },
   "views/doctor/waiting-list.ejs": {
-    "mtime": 1792527139.7494977,
-    "seen": 1794599767.9624696,
-    "ast_hash": "ab347945f350bdc1608adf316d1a30fd",
+    "mtime": 1795347657.1459644,
+    "seen": 1796398567.8848267,
+    "ast_hash": "05927859c33e27faa70daf5866db0e80",
     "semantic_hash": ""
   },
   "views/errors/403.ejs": {
-    "mtime": 1792527139.9104996,
-    "seen": 1794599767.9624712,
-    "ast_hash": "5b67a4f001890b92a05206b635d2b161",
+    "mtime": 1795346760.1517332,
+    "seen": 1796398567.8848279,
+    "ast_hash": "f334ccc819c118f0623654eb613595f1",
     "semantic_hash": ""
   },
   "views/errors/404.ejs": {
-    "mtime": 1792527139.9174995,
-    "seen": 1794599767.962473,
-    "ast_hash": "45d6ead900b47e21f8fc05e124640872",
+    "mtime": 1795346760.5043614,
+    "seen": 1796398567.8848293,
+    "ast_hash": "7635dc472670bd55108dee4b486c9af9",
     "semantic_hash": ""
   },
   "views/errors/500.ejs": {
-    "mtime": 1792527139.9264996,
-    "seen": 1794599767.9624746,
-    "ast_hash": "162004d648d97bccae12488457b63b6b",
+    "mtime": 1795346760.850992,
+    "seen": 1796398567.8848307,
+    "ast_hash": "d2068d32e031319e19c1bba13f9a55f1",
     "semantic_hash": ""
   },
   "views/layouts/admin-layout.ejs": {
-    "mtime": 1792527139.3974936,
-    "seen": 1794599767.9624763,
-    "ast_hash": "df5906104c2639d2f214e78307bd7c5e",
+    "mtime": 1795347657.5208554,
+    "seen": 1796398567.8848317,
+    "ast_hash": "b66381f9bc66f8b199e2ca2859474330",
     "semantic_hash": ""
   },
   "views/layouts/doctor-layout.ejs": {
-    "mtime": 1792527139.3884935,
-    "seen": 1794599767.9624782,
-    "ast_hash": "545c9a8cd8b6f23cb34721f00108a975",
+    "mtime": 1795347657.8612244,
+    "seen": 1796398567.884833,
+    "ast_hash": "5f924ef3bfa38d4baeff5f1ef935c13c",
     "semantic_hash": ""
   },
   "views/layouts/guest-layout.ejs": {
-    "mtime": 1792527139.3744934,
-    "seen": 1794599767.9624796,
-    "ast_hash": "c8c1a57b803cbbf9b911b26a9baa7afd",
+    "mtime": 1795346761.6963744,
+    "seen": 1796398567.8848345,
+    "ast_hash": "367ebb9dc8b0a81f15d86043f2415b86",
     "semantic_hash": ""
   },
   "views/layouts/main-layout.ejs": {
-    "mtime": 1792527139.3663943,
-    "seen": 1794599767.9624817,
-    "ast_hash": "9138c5f689c4c972c0de0a91412bec56",
+    "mtime": 1795346762.121499,
+    "seen": 1796398567.884836,
+    "ast_hash": "df7424a5869b88521ca4048e439895b5",
     "semantic_hash": ""
   },
   "views/layouts/patient-layout.ejs": {
-    "mtime": 1792527139.3804934,
-    "seen": 1794599767.9624832,
-    "ast_hash": "7bc6b8f225ca8f95cddf12aee1d51384",
+    "mtime": 1795346762.5500927,
+    "seen": 1796398567.8848372,
+    "ast_hash": "8bc9059e6331ab67f76cb44f35aee051",
     "semantic_hash": ""
   },
   "views/partials/flash-messages.ejs": {
-    "mtime": 1792527139.4864948,
-    "seen": 1794599767.9624867,
-    "ast_hash": "8181e254dc9a404a587342dc71394e2a",
+    "mtime": 1795346762.939388,
+    "seen": 1796398567.88484,
+    "ast_hash": "4c3a88cf50602f79aa6426a8b9adef97",
     "semantic_hash": ""
   },
   "views/partials/footer.ejs": {
-    "mtime": 1792527139.4634943,
-    "seen": 1794599767.9624887,
-    "ast_hash": "91d1332c5607b8049aae4134b8f5ae38",
+    "mtime": 1795346763.3679264,
+    "seen": 1796398567.8848414,
+    "ast_hash": "a2c138775f60abe37bf3a36053947e90",
     "semantic_hash": ""
   },
   "views/partials/modal-confirm.ejs": {
-    "mtime": 1792527139.4954948,
-    "seen": 1794599767.9624903,
-    "ast_hash": "b8a1e40ba1b33b62a5588b4eb88ad311",
+    "mtime": 1795347658.8974626,
+    "seen": 1796398567.884844,
+    "ast_hash": "c8f3f39c4b98abec7eb0a2a045ceb5c4",
     "semantic_hash": ""
   },
   "views/partials/navbar-admin.ejs": {
@@ -1014,21 +1014,21 @@
     "semantic_hash": ""
   },
   "views/partials/navbar-guest.ejs": {
-    "mtime": 1792527139.4064937,
-    "seen": 1794599767.9624958,
-    "ast_hash": "f130f258f921b7a8bb0a57b74e6810b9",
+    "mtime": 1795346764.8044086,
+    "seen": 1796398567.884892,
+    "ast_hash": "8263575aaf19feec99831eba0bec3653",
     "semantic_hash": ""
   },
   "views/partials/navbar-patient.ejs": {
-    "mtime": 1792527139.4144938,
-    "seen": 1794599767.9624975,
-    "ast_hash": "954f996d51ec7206a9da8d05a8b4aade",
+    "mtime": 1795347659.6992445,
+    "seen": 1796398567.8848934,
+    "ast_hash": "780bbe31c93b37739cde821df1e559c1",
     "semantic_hash": ""
   },
   "views/partials/notification-bell.ejs": {
-    "mtime": 1792527139.4714944,
-    "seen": 1794599767.9624994,
-    "ast_hash": "b3305ce699a8bb9227e5507b5a307351",
+    "mtime": 1795347660.5030675,
+    "seen": 1796398567.8848965,
+    "ast_hash": "52de4e3e673faac4998b565a41c5de66",
     "semantic_hash": ""
   },
   "views/partials/pagination.ejs": {
@@ -1038,141 +1038,141 @@
     "semantic_hash": ""
   },
   "views/partials/sidebar-admin.ejs": {
-    "mtime": 1792527139.4574943,
-    "seen": 1794599767.9625027,
-    "ast_hash": "b0915aa3199efe71182b5eefd71cce1b",
+    "mtime": 1795348361.3351235,
+    "seen": 1796398567.8849204,
+    "ast_hash": "8d2f6add836b5ffe2f82a7191053fb80",
     "semantic_hash": ""
   },
   "views/partials/sidebar-doctor.ejs": {
-    "mtime": 1792527139.4484942,
-    "seen": 1794599767.9625044,
-    "ast_hash": "a72beccf96704f6b5f93603489b24a1e",
+    "mtime": 1795347661.4392636,
+    "seen": 1796398567.8849218,
+    "ast_hash": "c23ff1ccdb6ab8b4df31afd22f475a39",
     "semantic_hash": ""
   },
   "views/partials/sidebar-patient.ejs": {
-    "mtime": 1792527139.4424942,
-    "seen": 1794599767.9625063,
-    "ast_hash": "d98baf7446e28f001abe760ac776e065",
+    "mtime": 1795347661.9366922,
+    "seen": 1796398567.8849232,
+    "ast_hash": "8a8b24b3db28ecf8f664fdf925c3b677",
     "semantic_hash": ""
   },
   "views/patient/appointment-cancelled.ejs": {
-    "mtime": 1792527139.6504965,
-    "seen": 1794599767.9625077,
-    "ast_hash": "e83ada1fc554c336ed11215b88b2138f",
+    "mtime": 1795346766.344853,
+    "seen": 1796398567.8849247,
+    "ast_hash": "685149bce19e6c4b1c22434c9eed3c51",
     "semantic_hash": ""
   },
   "views/patient/dashboard.ejs": {
-    "mtime": 1792527139.6174963,
-    "seen": 1794599767.9625094,
-    "ast_hash": "8b096ee203fbacd4dce55fad14be17a8",
+    "mtime": 1795346767.1597216,
+    "seen": 1796398567.8849275,
+    "ast_hash": "f0bb6be2d34efd6c8f2a6142e5482c1d",
     "semantic_hash": ""
   },
   "views/patient/decline-warning.ejs": {
-    "mtime": 1792527139.6434965,
-    "seen": 1794599767.962511,
-    "ast_hash": "122431f9ed410d71415f6356e47e8083",
+    "mtime": 1795346767.5666182,
+    "seen": 1796398567.8849287,
+    "ast_hash": "ec435ca01bf12c05d751d1377389053d",
     "semantic_hash": ""
   },
   "views/patient/doctors/book-appointment.ejs": {
-    "mtime": 1792527139.7124972,
-    "seen": 1794599767.962513,
-    "ast_hash": "295bddf54efd20875bf35d9de5c6f947",
+    "mtime": 1795346767.9874437,
+    "seen": 1796398567.8849304,
+    "ast_hash": "a5079ede9e64838041ec57df227d4698",
     "semantic_hash": ""
   },
   "views/patient/doctors/profile.ejs": {
-    "mtime": 1792527139.7034972,
-    "seen": 1794599767.9625158,
-    "ast_hash": "85d2192693d9c1a81c198fcb4caa0e59",
+    "mtime": 1795346768.3964481,
+    "seen": 1796398567.8849316,
+    "ast_hash": "822636949d948ad302509ca2ce284e16",
     "semantic_hash": ""
   },
   "views/patient/doctors/search.ejs": {
-    "mtime": 1792527139.696497,
-    "seen": 1794599767.9625175,
-    "ast_hash": "20ec9b9ef81d26722fe7700b188238bf",
+    "mtime": 1795346768.7404575,
+    "seen": 1796398567.8849328,
+    "ast_hash": "062e491db6ada39321db62feeb182612",
     "semantic_hash": ""
   },
   "views/patient/medical-history.ejs": {
-    "mtime": 1792527139.6594965,
-    "seen": 1794599767.962519,
-    "ast_hash": "6b818e9447e75f05300ccaded4ffc092",
+    "mtime": 1795346769.2731407,
+    "seen": 1796398567.8849342,
+    "ast_hash": "47ec81b3a22e7fab74bb8baee45085e0",
     "semantic_hash": ""
   },
   "views/patient/medical-report.ejs": {
-    "mtime": 1792527139.6654966,
-    "seen": 1794599767.9625206,
-    "ast_hash": "f808e214926734deec18a36c8d4dc8d2",
+    "mtime": 1795346769.6360824,
+    "seen": 1796398567.8849351,
+    "ast_hash": "18929abb6e05f5335305877192eadb9d",
     "semantic_hash": ""
   },
   "views/patient/notifications.ejs": {
-    "mtime": 1792527139.6814969,
-    "seen": 1794599767.962522,
-    "ast_hash": "9b6c4ca09572d9858cd05e3c32fbc484",
+    "mtime": 1795347662.3452737,
+    "seen": 1796398567.8849363,
+    "ast_hash": "c4562796cb9d3f82347b9e866a6c1233",
     "semantic_hash": ""
   },
   "views/patient/settings.ejs": {
-    "mtime": 1792527139.6734967,
-    "seen": 1794599767.962524,
-    "ast_hash": "7986660b81608afb636d0efd8621ce98",
+    "mtime": 1795347662.755278,
+    "seen": 1796398567.8849378,
+    "ast_hash": "26fd3446c6b096418ded9ebc74f63287",
     "semantic_hash": ""
   },
   "views/patient/submit-review.ejs": {
-    "mtime": 1792527139.689497,
-    "seen": 1794599767.9625251,
-    "ast_hash": "9324dc13020bec9f2a1e3d77dcfda073",
+    "mtime": 1795346770.6509073,
+    "seen": 1796398567.884939,
+    "ast_hash": "91d828f52d38cdf6ced0e22ac1842281",
     "semantic_hash": ""
   },
   "views/patient/turn-notification.ejs": {
-    "mtime": 1792527139.6344965,
-    "seen": 1794599767.962527,
-    "ast_hash": "fd409fdae9cc2d8c589d72cd0324a42e",
+    "mtime": 1795346771.215892,
+    "seen": 1796398567.8849404,
+    "ast_hash": "7a891e01485941580bff6f123d9ec347",
     "semantic_hash": ""
   },
   "views/patient/waiting-queue.ejs": {
-    "mtime": 1792527139.6274962,
-    "seen": 1794599767.9625285,
-    "ast_hash": "0d8bd2a804ac9803d71fba9aae265930",
+    "mtime": 1795346771.5987234,
+    "seen": 1796398567.8849413,
+    "ast_hash": "690c9d94d2f08e22e53c4cdfca59f8d4",
     "semantic_hash": ""
   },
   "views/static/about.ejs": {
-    "mtime": 1792527139.5114949,
-    "seen": 1794599767.9625301,
-    "ast_hash": "2e12b458112c92b37ced6a048a6c63f1",
+    "mtime": 1795346738.8976843,
+    "seen": 1796398567.8849425,
+    "ast_hash": "0f3e225fd9c585d310f2f70eadc75d57",
     "semantic_hash": ""
   },
   "views/static/contact.ejs": {
-    "mtime": 1792527139.518495,
-    "seen": 1794599767.9625316,
-    "ast_hash": "ce743f606bb84ab9b84cf3b6c8ee9e12",
+    "mtime": 1795346739.3049467,
+    "seen": 1796398567.884944,
+    "ast_hash": "dea4a39c375fe434250f09176b7c0bad",
     "semantic_hash": ""
   },
   "views/static/faq.ejs": {
-    "mtime": 1792527139.5264952,
-    "seen": 1794599767.9625332,
-    "ast_hash": "eb08f73bc2fedefdb6dd42ca409df45f",
+    "mtime": 1795346739.6530333,
+    "seen": 1796398567.8849452,
+    "ast_hash": "6514513df2ded634027bffcd5e0a036a",
     "semantic_hash": ""
   },
   "views/static/home.ejs": {
-    "mtime": 1792527139.503495,
-    "seen": 1794599767.9625347,
-    "ast_hash": "ca3b8f1e02be6329bc758a583b244cf5",
+    "mtime": 1795346715.6658685,
+    "seen": 1796398567.8849463,
+    "ast_hash": "7053365ebad8b89733329687c96b1ae6",
     "semantic_hash": ""
   },
   "views/static/privacy.ejs": {
-    "mtime": 1792527139.5414953,
-    "seen": 1794599767.9625363,
-    "ast_hash": "60d0c5c86f605789f8bdeb619d3b6643",
+    "mtime": 1795346716.0150185,
+    "seen": 1796398567.8849478,
+    "ast_hash": "6a3216235d71a898f118347a72a3235f",
     "semantic_hash": ""
   },
   "views/static/refund.ejs": {
-    "mtime": 1792527139.5494955,
-    "seen": 1794599767.962538,
-    "ast_hash": "afd818dbe38f0d0804a0020d7280ff6e",
+    "mtime": 1795346716.3568761,
+    "seen": 1796398567.8849487,
+    "ast_hash": "98760da1f83fa5169ed93b949f459d9c",
     "semantic_hash": ""
   },
   "views/static/terms.ejs": {
-    "mtime": 1792527139.5334952,
-    "seen": 1794599767.9625394,
-    "ast_hash": "b1808feab71e24eb1f492a0c4709501a",
+    "mtime": 1795346716.6960623,
+    "seen": 1796398567.88495,
+    "ast_hash": "6a32bfc1c306eab895be8f2f2bdc7b90",
     "semantic_hash": ""
   },
   "BACKEND_API_DOCUMENTATION.md": {
@@ -1182,15 +1182,15 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1795346428.372711,
-    "seen": 1795346451.3870816,
-    "ast_hash": "da7aad58215a9b35582cffb0ca45a504",
+    "mtime": 1795346553.4140851,
+    "seen": 1796398567.8849704,
+    "ast_hash": "bddc6c6eb140bbfd297a81644c8467f0",
     "semantic_hash": ""
   },
   "docs/04_Prompts.md": {
-    "mtime": 1795346150.0166514,
-    "seen": 1795346451.387083,
-    "ast_hash": "58297eb5942b6f9934e5f209b54cd190",
+    "mtime": 1795346553.4130852,
+    "seen": 1796398567.884972,
+    "ast_hash": "6701bdf6811188dd08b21cf5eab4d29e",
     "semantic_hash": ""
   },
   "docs/DIAGRAMS.md": {
@@ -1206,9 +1206,9 @@
     "semantic_hash": ""
   },
   "docs/architecture/doctory-system-architecture.html": {
-    "mtime": 1792592440.7541876,
-    "seen": 1794599767.962549,
-    "ast_hash": "65c2d1d582e07c9d045252e510f7027e",
+    "mtime": 1795346528.0198061,
+    "seen": 1796398567.8850205,
+    "ast_hash": "889f9e129784bffa62421c52c8aa16f9",
     "semantic_hash": ""
   },
   "docs/backend/03_APIs.md": {
@@ -1413,6 +1413,462 @@
     "mtime": 1795345668.6879373,
     "seen": 1795345794.934247,
     "ast_hash": "6648253443c61936f397993cbc37166b",
+    "semantic_hash": ""
+  },
+  "public/js/core.js": {
+    "mtime": 1795347642.4377322,
+    "seen": 1796398567.8833175,
+    "ast_hash": "630fa2297a76ba55d998d107992be64a",
+    "semantic_hash": ""
+  },
+  "public/js/kit.js": {
+    "mtime": 1795347642.8901227,
+    "seen": 1796398567.8833191,
+    "ast_hash": "6072dcd3f76a47d54a02535839065161",
+    "semantic_hash": ""
+  },
+  "public/js/mock-api.js": {
+    "mtime": 1795347643.2626154,
+    "seen": 1796398567.8833203,
+    "ast_hash": "3f79052b553a1c827db7b3104a86dc98",
+    "semantic_hash": ""
+  },
+  "public/js/mock-staff.js": {
+    "mtime": 1795348361.9460394,
+    "seen": 1796398567.8833218,
+    "ast_hash": "40e37ace5dd8f7812e2aa5ce77cb3ea0",
+    "semantic_hash": ""
+  },
+  "public/js/motion-init.js": {
+    "mtime": 1795346753.9472892,
+    "seen": 1796398567.8833232,
+    "ast_hash": "dfc0cf16ba9e23719c226605b53a79ea",
+    "semantic_hash": ""
+  },
+  "public/js/tw-config.js": {
+    "mtime": 1795346754.296586,
+    "seen": 1796398567.8833246,
+    "ast_hash": "c8694ad7a1b0a254d97c78b99fa7d820",
+    "semantic_hash": ""
+  },
+  "routes/Notification/notification.render.js": {
+    "mtime": 1795347644.5066342,
+    "seen": 1796398567.8836448,
+    "ast_hash": "9eb5dc04f8522c191a4ea6e6e72f7c07",
+    "semantic_hash": ""
+  },
+  "scripts/dev-session.js": {
+    "mtime": 1796398408.7978587,
+    "seen": 1796398567.88397,
+    "ast_hash": "17cef130d1ebcd812521a7814a273b0a",
+    "semantic_hash": ""
+  },
+  "test/e2e/admin/admin.e2e.test.js": {
+    "mtime": 1795348363.2228463,
+    "seen": 1796398567.8841166,
+    "ast_hash": "db2f396d672ab388da3f0aaf5b5471bc",
+    "semantic_hash": ""
+  },
+  "test/e2e/audit-log/audit-log.e2e.test.js": {
+    "mtime": 1795346970.0547159,
+    "seen": 1796398567.8841186,
+    "ast_hash": "0cd36149243985877915297dc78a1715",
+    "semantic_hash": ""
+  },
+  "test/e2e/auth/auth.e2e.test.js": {
+    "mtime": 1795346970.4110773,
+    "seen": 1796398567.88412,
+    "ast_hash": "83d01b316f8a6e407f1006dcd849aa60",
+    "semantic_hash": ""
+  },
+  "test/e2e/booking-item/booking-item.e2e.test.js": {
+    "mtime": 1795346970.752043,
+    "seen": 1796398567.8841214,
+    "ast_hash": "6de9052ef6a8254065e0d7f9043320b1",
+    "semantic_hash": ""
+  },
+  "test/e2e/booking/booking.e2e.test.js": {
+    "mtime": 1795346971.139898,
+    "seen": 1796398567.8841228,
+    "ast_hash": "cd8e278eae562757ac32b4c38f5719aa",
+    "semantic_hash": ""
+  },
+  "test/e2e/deletion-request/deletion-request.e2e.test.js": {
+    "mtime": 1795346971.5517538,
+    "seen": 1796398567.8841238,
+    "ast_hash": "389b38828a60f12e548e61ad61348d19",
+    "semantic_hash": ""
+  },
+  "test/e2e/doctor-portfolio/doctor-portfolio.e2e.test.js": {
+    "mtime": 1795346971.9606855,
+    "seen": 1796398567.884125,
+    "ast_hash": "e350ba39bd93f3980994e787616abddc",
+    "semantic_hash": ""
+  },
+  "test/e2e/doctor-work/doctor-work.e2e.test.js": {
+    "mtime": 1795346972.7793837,
+    "seen": 1796398567.8841262,
+    "ast_hash": "f512bbc168395e89ad513065f3bea61f",
+    "semantic_hash": ""
+  },
+  "test/e2e/doctor/doctor.e2e.test.js": {
+    "mtime": 1795346973.1899402,
+    "seen": 1796398567.8841279,
+    "ast_hash": "b52265be30fdc5496798c0a0afd48238",
+    "semantic_hash": ""
+  },
+  "test/e2e/flows/account-security-flow.e2e.test.js": {
+    "mtime": 1795346973.8045492,
+    "seen": 1796398567.884129,
+    "ast_hash": "9c2d244f2d0d05a5c2cc822138b3d552",
+    "semantic_hash": ""
+  },
+  "test/e2e/flows/doctor-onboarding-flow.e2e.test.js": {
+    "mtime": 1795346974.2129633,
+    "seen": 1796398567.8841302,
+    "ast_hash": "81b9dfd8c7fcd28d7e03725f7a92ebcc",
+    "semantic_hash": ""
+  },
+  "test/e2e/flows/patient-booking-flow.e2e.test.js": {
+    "mtime": 1795346974.8270247,
+    "seen": 1796398567.8841317,
+    "ast_hash": "22fe8133de5c4fe7c1f648948329c952",
+    "semantic_hash": ""
+  },
+  "test/e2e/notification/notification.e2e.test.js": {
+    "mtime": 1795346975.237124,
+    "seen": 1796398567.8841329,
+    "ast_hash": "802ea74276e05b0d4c3478ade22c67e9",
+    "semantic_hash": ""
+  },
+  "test/e2e/patient/patient.e2e.test.js": {
+    "mtime": 1795346975.8466647,
+    "seen": 1796398567.884134,
+    "ast_hash": "4cf2ba913d0df8c4688812064a1ddf25",
+    "semantic_hash": ""
+  },
+  "test/e2e/report/report.e2e.test.js": {
+    "mtime": 1795346976.2608473,
+    "seen": 1796398567.8841355,
+    "ast_hash": "ed7071491f88e092b8c83d8da0b51b5f",
+    "semantic_hash": ""
+  },
+  "test/e2e/review/review.e2e.test.js": {
+    "mtime": 1795346976.8488953,
+    "seen": 1796398567.8841364,
+    "ast_hash": "687173c532950fe096e6a5fe992bd224",
+    "semantic_hash": ""
+  },
+  "test/e2e/static/static.e2e.test.js": {
+    "mtime": 1795346977.2856483,
+    "seen": 1796398567.8841376,
+    "ast_hash": "d4bc10a963d8f7730fd0b6412604ca0d",
+    "semantic_hash": ""
+  },
+  "test/e2e/user/user.e2e.test.js": {
+    "mtime": 1795346977.6951387,
+    "seen": 1796398567.8841388,
+    "ast_hash": "c32b553d22fecdb5a7d1e12f32ef164a",
+    "semantic_hash": ""
+  },
+  "test/integration/admin/admin.api.test.js": {
+    "mtime": 1795348362.6759164,
+    "seen": 1796398567.8842504,
+    "ast_hash": "fef8340674bdbc209b496dea21c539ff",
+    "semantic_hash": ""
+  },
+  "test/integration/audit-log/audit-log.api.test.js": {
+    "mtime": 1795346978.4581568,
+    "seen": 1796398567.8842516,
+    "ast_hash": "a15fbc8cd3b3aa9850c9b4a913062062",
+    "semantic_hash": ""
+  },
+  "test/integration/auth/auth.api.test.js": {
+    "mtime": 1795346978.8215923,
+    "seen": 1796398567.8842533,
+    "ast_hash": "604bccdc00a6ee8dd8fd39fa2cd85701",
+    "semantic_hash": ""
+  },
+  "test/integration/booking-item/booking-item.api.test.js": {
+    "mtime": 1795346979.43581,
+    "seen": 1796398567.8842545,
+    "ast_hash": "fc3b68d1ddb18ce59a5fe1884fec05b6",
+    "semantic_hash": ""
+  },
+  "test/integration/booking/booking.api.test.js": {
+    "mtime": 1795346980.358626,
+    "seen": 1796398567.884256,
+    "ast_hash": "fa18c6dd76cf0f5abbecc06b6fdbc73f",
+    "semantic_hash": ""
+  },
+  "test/integration/deletion-request/deletion-request.api.test.js": {
+    "mtime": 1795346981.2789085,
+    "seen": 1796398567.8842573,
+    "ast_hash": "f993cd889f5aae979894a7729bd985f3",
+    "semantic_hash": ""
+  },
+  "test/integration/doctor-portfolio/doctor-portfolio.api.test.js": {
+    "mtime": 1795346981.8055544,
+    "seen": 1796398567.8842585,
+    "ast_hash": "ea680b358ffdf59c902f99d5862bd4a3",
+    "semantic_hash": ""
+  },
+  "test/integration/doctor-work/doctor-work.api.test.js": {
+    "mtime": 1795346982.1999652,
+    "seen": 1796398567.88426,
+    "ast_hash": "c0000cf491720ceb4fd0f87a3a2a5f10",
+    "semantic_hash": ""
+  },
+  "test/integration/doctor/doctor.api.test.js": {
+    "mtime": 1795346982.6116493,
+    "seen": 1796398567.8842611,
+    "ast_hash": "645230665ad5a04e884d7df89461743a",
+    "semantic_hash": ""
+  },
+  "test/integration/notification/notification.api.test.js": {
+    "mtime": 1795346983.121766,
+    "seen": 1796398567.884262,
+    "ast_hash": "f0590652ab967456ecb3dd9b7c97b22b",
+    "semantic_hash": ""
+  },
+  "test/integration/patient/patient.api.test.js": {
+    "mtime": 1795346983.5328653,
+    "seen": 1796398567.8842635,
+    "ast_hash": "da4963763046b04e01ce0f7b8c16c2c8",
+    "semantic_hash": ""
+  },
+  "test/integration/report/report.api.test.js": {
+    "mtime": 1795346983.858575,
+    "seen": 1796398567.8842645,
+    "ast_hash": "34ad0ed51878e14ea29a47241099af64",
+    "semantic_hash": ""
+  },
+  "test/integration/review/review.api.test.js": {
+    "mtime": 1795346984.2520096,
+    "seen": 1796398567.8842657,
+    "ast_hash": "2ad6cbdf4b879bc1d83a511032d7cf5d",
+    "semantic_hash": ""
+  },
+  "test/integration/static/static.api.test.js": {
+    "mtime": 1795346984.654586,
+    "seen": 1796398567.884267,
+    "ast_hash": "3e528301b295fcbf534838c7fb870c80",
+    "semantic_hash": ""
+  },
+  "test/integration/user/user.api.test.js": {
+    "mtime": 1795346985.0681207,
+    "seen": 1796398567.8842683,
+    "ast_hash": "e1a71fcfedf0e2ecfa52f34623934faa",
+    "semantic_hash": ""
+  },
+  "test/unit/admin/admin.controller.test.js": {
+    "mtime": 1795348363.5539622,
+    "seen": 1796398567.8843143,
+    "ast_hash": "2636739b7a5249ee305429066caa4d71",
+    "semantic_hash": ""
+  },
+  "test/unit/audit-log/audit-log.controller.test.js": {
+    "mtime": 1795346986.0595138,
+    "seen": 1796398567.884316,
+    "ast_hash": "662e4231facb1f305bab21030aa87600",
+    "semantic_hash": ""
+  },
+  "test/unit/auth/auth.controller.test.js": {
+    "mtime": 1795346986.5017111,
+    "seen": 1796398567.884317,
+    "ast_hash": "8c0883020bc96fb9061f52fa9105927d",
+    "semantic_hash": ""
+  },
+  "test/unit/booking-item/booking-item.controller.test.js": {
+    "mtime": 1795346986.864128,
+    "seen": 1796398567.884318,
+    "ast_hash": "2ad14d8e52889e790279b6f30968921d",
+    "semantic_hash": ""
+  },
+  "test/unit/booking/booking.controller.test.js": {
+    "mtime": 1795346987.3210306,
+    "seen": 1796398567.8843198,
+    "ast_hash": "f141bbb2237790e713b693065ccf7229",
+    "semantic_hash": ""
+  },
+  "test/unit/deletion-request/deletion-request.controller.test.js": {
+    "mtime": 1795346987.7314293,
+    "seen": 1796398567.8843207,
+    "ast_hash": "9e8c1a141dd47c15f00496f571790bcc",
+    "semantic_hash": ""
+  },
+  "test/unit/doctor-portfolio/doctor-portfolio.controller.test.js": {
+    "mtime": 1795346988.1396139,
+    "seen": 1796398567.8843222,
+    "ast_hash": "01b95a32e77bc83ceda4413987ae0158",
+    "semantic_hash": ""
+  },
+  "test/unit/doctor-work/doctor-work.controller.test.js": {
+    "mtime": 1795346988.557868,
+    "seen": 1796398567.8843234,
+    "ast_hash": "45da9f00d19cae2e55858fc2be8af0dd",
+    "semantic_hash": ""
+  },
+  "test/unit/doctor/doctor.controller.test.js": {
+    "mtime": 1795346988.9567463,
+    "seen": 1796398567.8843243,
+    "ast_hash": "895aaba5a8afdd02eb5d26987fed00a3",
+    "semantic_hash": ""
+  },
+  "test/unit/notification/notification.controller.test.js": {
+    "mtime": 1795346989.4747887,
+    "seen": 1796398567.8844454,
+    "ast_hash": "026e9a6653edc48ec7c1546c0e37383f",
+    "semantic_hash": ""
+  },
+  "test/unit/patient/patient.controller.test.js": {
+    "mtime": 1795346989.880041,
+    "seen": 1796398567.8844469,
+    "ast_hash": "a308e317949719659665b55613fd629f",
+    "semantic_hash": ""
+  },
+  "test/unit/report/report.controller.test.js": {
+    "mtime": 1795346990.220035,
+    "seen": 1796398567.8844483,
+    "ast_hash": "37e505402dbd8b123c0352e40931d2b1",
+    "semantic_hash": ""
+  },
+  "test/unit/review/review.controller.test.js": {
+    "mtime": 1795346990.599932,
+    "seen": 1796398567.8844492,
+    "ast_hash": "073504fc6e23cfd5e28fae53f635eb87",
+    "semantic_hash": ""
+  },
+  "test/unit/static/static.controller.test.js": {
+    "mtime": 1795346991.2138813,
+    "seen": 1796398567.8844752,
+    "ast_hash": "b54b9e6b219ca2d5357c8606f8be7861",
+    "semantic_hash": ""
+  },
+  "test/unit/user/user.controller.test.js": {
+    "mtime": 1795346991.6218166,
+    "seen": 1796398567.8844767,
+    "ast_hash": "b81846e07de4f7fe5efb87975b361bd4",
+    "semantic_hash": ""
+  },
+  "views/admin/audit-log.ejs": {
+    "mtime": 1795347647.0181053,
+    "seen": 1796398567.8846843,
+    "ast_hash": "7c7a08612ac0fa952af2b2cb2de3f155",
+    "semantic_hash": ""
+  },
+  "views/admin/booking-details.ejs": {
+    "mtime": 1795347647.3655071,
+    "seen": 1796398567.8846855,
+    "ast_hash": "403fa70848c4b7172dfe29f6f33b674e",
+    "semantic_hash": ""
+  },
+  "views/admin/bookings.ejs": {
+    "mtime": 1795347647.7209775,
+    "seen": 1796398567.8846867,
+    "ast_hash": "f7318254512b2d58a1f199bcbf4dfaac",
+    "semantic_hash": ""
+  },
+  "views/admin/doctor-details.ejs": {
+    "mtime": 1795347649.1371284,
+    "seen": 1796398567.8846931,
+    "ast_hash": "7886fee377749023dcd327cf1be33a0b",
+    "semantic_hash": ""
+  },
+  "views/admin/doctors.ejs": {
+    "mtime": 1795347649.5455842,
+    "seen": 1796398567.8846946,
+    "ast_hash": "b17a55c5efc767eb1ea9510a575b2fd2",
+    "semantic_hash": ""
+  },
+  "views/admin/patient-details.ejs": {
+    "mtime": 1795347649.9567974,
+    "seen": 1796398567.884701,
+    "ast_hash": "65ad27ba9f4cff6abd54c897553f4287",
+    "semantic_hash": ""
+  },
+  "views/admin/patients.ejs": {
+    "mtime": 1795347650.5706162,
+    "seen": 1796398567.8847022,
+    "ast_hash": "764758d61cce922948769433e97434c7",
+    "semantic_hash": ""
+  },
+  "views/admin/user-details.ejs": {
+    "mtime": 1795347651.3281527,
+    "seen": 1796398567.8847072,
+    "ast_hash": "6039fd87b3ddfc34593a9d68b3b4d039",
+    "semantic_hash": ""
+  },
+  "views/admin/users.ejs": {
+    "mtime": 1795347651.8709378,
+    "seen": 1796398567.8847086,
+    "ast_hash": "08c53ed20aeb662552906ec33a5202f2",
+    "semantic_hash": ""
+  },
+  "views/doctor/diagnosis.ejs": {
+    "mtime": 1795347655.1206346,
+    "seen": 1796398567.8847542,
+    "ast_hash": "3c74e1ab085ff4a69b947599fa9d23ac",
+    "semantic_hash": ""
+  },
+  "views/doctor/portfolio.ejs": {
+    "mtime": 1795347655.5241988,
+    "seen": 1796398567.8847992,
+    "ast_hash": "fb9c8ebbbeb8c275e449d369e35a71d2",
+    "semantic_hash": ""
+  },
+  "views/doctor/prescription.ejs": {
+    "mtime": 1795347656.1242054,
+    "seen": 1796398567.8848224,
+    "ast_hash": "12d4abf9c68ec0f55cf79599ef5bb94b",
+    "semantic_hash": ""
+  },
+  "views/doctor/reviews.ejs": {
+    "mtime": 1795347656.465766,
+    "seen": 1796398567.8848238,
+    "ast_hash": "ccf5f8c294b26efb8e494e6f6b4f4483",
+    "semantic_hash": ""
+  },
+  "views/partials/_sidebar-shell.ejs": {
+    "mtime": 1795347658.200464,
+    "seen": 1796398567.8848383,
+    "ast_hash": "185d7114c70490f87720f3ab6a899dfe",
+    "semantic_hash": ""
+  },
+  "views/partials/head.ejs": {
+    "mtime": 1795347658.5230176,
+    "seen": 1796398567.8848426,
+    "ast_hash": "0d1cac4157765f10fe47888ee7317c06",
+    "semantic_hash": ""
+  },
+  "views/partials/modal-form.ejs": {
+    "mtime": 1795347659.250462,
+    "seen": 1796398567.8848453,
+    "ast_hash": "1970aa58b33cfe5acd826acd4f7dabe4",
+    "semantic_hash": ""
+  },
+  "views/partials/navbar-staff.ejs": {
+    "mtime": 1795347660.0939405,
+    "seen": 1796398567.884895,
+    "ast_hash": "ddf4a146bd1401887a2570d91d7cebaf",
+    "semantic_hash": ""
+  },
+  "views/patient/bookings.ejs": {
+    "mtime": 1795346766.7490022,
+    "seen": 1796398567.8849258,
+    "ast_hash": "689e507358d36ba288b19db73fe8a0c2",
+    "semantic_hash": ""
+  },
+  "docs/TESTER_GUIDE.md": {
+    "mtime": 1796398549.8719065,
+    "seen": 1796398567.8850183,
+    "ast_hash": "b6171d63b8f2e1bcc6a7b6c8ec901c88",
+    "semantic_hash": ""
+  },
+  "test/README.md": {
+    "mtime": 1795348363.8929844,
+    "seen": 1796398567.8854449,
+    "ast_hash": "7b7be360d09bd00334facedb4b401298",
     "semantic_hash": ""
   },
   "package-lock.json": {
