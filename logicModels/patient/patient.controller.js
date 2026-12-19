@@ -1,4 +1,5 @@
 const crypto = require('crypto');
+const Joi = require('joi');
 const mongoose = require('mongoose');
 const Booking = require('../../models/Booking.entity.js');
 const BookingItem = require('../../models/BookingItem.entity.js');
@@ -7,6 +8,47 @@ const Notification = require('../../models/Notification.entity.js');
 const Report = require('../../models/Report.entity.js');
 const Review = require('../../models/Review.entity.js');
 const config = require('../../config/env-config.js');
+
+function asyncHandler(handler) {
+    return async (req, res) => {
+        try {
+            await handler(req, res);
+        } catch (err) {
+            console.error('Patient API error:', err);
+            if (!res.headersSent) {
+                res.status(500).json({ status: 'error', message: 'حدث خطأ في الخادم' });
+            }
+        }
+    };
+}
+
+exports.schemas = {
+    createBooking: Joi.object({
+        portfolio_id: Joi.string().trim().required(),
+        type: Joi.string().valid('booking', 'consulting').required(),
+        appointment_date: Joi.date().iso().required(),
+        appointment_time: Joi.string().pattern(/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/).required()
+    }),
+    cancelBooking: Joi.object({
+        id: Joi.string().required(),
+        reason: Joi.string().trim().max(500).optional()
+    }),
+    rescheduleBooking: Joi.object({
+        id: Joi.string().required(),
+        appointment_date: Joi.date().iso().required(),
+        appointment_time: Joi.string().pattern(/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/).required()
+    }),
+    createReview: Joi.object({
+        portfolio_id: Joi.string().trim().required(),
+        booking_item_id: Joi.string().trim().required(),
+        rating: Joi.number().integer().min(1).max(5).required(),
+        feedback: Joi.string().trim().max(1000).optional()
+    }),
+    declineQueue: Joi.object({
+        bookingItemId: Joi.string().required(),
+        reason: Joi.string().trim().max(500).optional()
+    })
+};
 
 const medicalHistorySchema = new mongoose.Schema(
     {
@@ -502,3 +544,9 @@ exports.declineQueueTurn = async (req, res) => {
 
     return ok(res, { message: 'تم إلغاء الدور لتجاوز عدد مرات الاعتذار', data: { attempts_remaining: 0, booking_item: item } });
 };
+
+for (const key of Object.keys(exports)) {
+    if (typeof exports[key] === 'function') {
+        exports[key] = asyncHandler(exports[key]);
+    }
+}
