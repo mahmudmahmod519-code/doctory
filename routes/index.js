@@ -4,6 +4,7 @@ module.exports = (app) => {
     app.use('/', require('./User/index.js'));
     app.use('/', require('./admin/index.js'));
     app.use('/', require('./BookingItem/index.js'));
+    app.use('/', require('./auth/index.js'));
     app.use('/', require('./errors/index.js'));
 }
 

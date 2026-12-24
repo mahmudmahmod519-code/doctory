@@ -16,27 +16,32 @@ let aiService = {};
 try {
     aiService = require('../../services/aiService.js');
 } catch (error) {
-    aiService = {};
+    // AI service is optional
 }
 
 const BOOKING_ITEM_STATUSES = ['pending', 'accepted', 'rejected', 'completed', 'cancelled'];
+const INACTIVE_STATUSES = ['rejected', 'cancelled'];
 const BOOKING_ITEM_TYPES = ['booking', 'consulting'];
-const DEFAULT_PREDICTION_MINUTES = 20;
-const MAX_PAGE_LIMIT = 100;
 const SORTABLE_FIELDS = ['createdAt', 'updatedAt', 'queue_number', 'status', 'completed_at'];
 
 // ==========================================
 // Helpers
 // ==========================================
 
-function isObjectId(value) {
-    return typeof value === 'string' && mongoose.Types.ObjectId.isValid(value);
+const isObjectId = (value) => typeof value === 'string' && mongoose.Types.ObjectId.isValid(value);
+
+const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+const escapeHtml = (value) => value.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
+
+function handleError(res, context, error) {
+    console.error(`${context} error:`, error);
+    return res.status(500).json({ status: 'error', message: 'حدث خطأ في الخادم' });
 }
 
 function parsePositiveInteger(value) {
     const number = Number(value);
-    if (!Number.isInteger(number) || number < 1) return null;
-    return number;
+    return Number.isInteger(number) && number > 0 ? number : null;
 }
 
 function parseDate(value, endOfDay = false) {
@@ -46,7 +51,7 @@ function parseDate(value, endOfDay = false) {
         const [year, month, day] = value.split('-').map(Number);
         return endOfDay
             ? new Date(year, month - 1, day, 23, 59, 59, 999)
-            : new Date(year, month - 1, day, 0, 0, 0, 0);
+            : new Date(year, month - 1, day);
     }
 
     const date = new Date(value);
@@ -54,18 +59,13 @@ function parseDate(value, endOfDay = false) {
 }
 
 function calculateAge(birthDate) {
-    if (!birthDate) return undefined;
-
-    const birth = new Date(birthDate);
-    if (Number.isNaN(birth.getTime())) return undefined;
+    const birth = parseDate(birthDate);
+    if (!birth) return undefined;
 
     const now = new Date();
     let age = now.getFullYear() - birth.getFullYear();
     const monthDiff = now.getMonth() - birth.getMonth();
-
-    if (monthDiff < 0 || (monthDiff === 0 && now.getDate() < birth.getDate())) {
-        age -= 1;
-    }
+    if (monthDiff < 0 || (monthDiff === 0 && now.getDate() < birth.getDate())) age -= 1;
 
     return age >= 0 ? age : undefined;
 }
@@ -73,93 +73,52 @@ function calculateAge(birthDate) {
 function calculateDuration(start, end) {
     if (!start || !end) return undefined;
 
-    const milliseconds = new Date(end).getTime() - new Date(start).getTime();
-    if (!Number.isFinite(milliseconds) || milliseconds < 0) return undefined;
-
-    return Math.round(milliseconds / 60000);
-}
-
-function parsePagination(query = {}) {
-    let page = parseInt(query.page, 10);
-    if (!Number.isInteger(page) || page < 1) page = 1;
-
-    let limit = parseInt(query.limit, 10);
-    if (!Number.isInteger(limit) || limit < 1) limit = 20;
-    if (limit > MAX_PAGE_LIMIT) limit = MAX_PAGE_LIMIT;
-
-    return { page, limit, skip: (page - 1) * limit };
+    const milliseconds = new Date(end) - new Date(start);
+    return milliseconds >= 0 ? Math.round(milliseconds / 60000) : undefined;
 }
 
 function serializeBookingItem(item) {
-    const raw = item && typeof item.toObject === 'function' ? item.toObject() : { ...item };
-    const id = raw._id;
-
+    const raw = typeof item.toObject === 'function' ? item.toObject() : { ...item };
     delete raw.__v;
-
-    return {
-        ...raw,
-        booking_item_id: id,
-        _id: id
-    };
+    return { ...raw, booking_item_id: raw._id };
 }
 
-async function resolveUser(value) {
-    if (!value) return null;
+// Finds a document by _id or by its public id (user_id / portfolio_id).
+async function findByAnyId(Model, publicField, value) {
+    if (typeof value !== 'string' || !value) return null;
 
-    if (isObjectId(value)) {
-        const byId = await User.findById(value);
-        if (byId) return byId;
-    }
-
-    return User.findOne({ user_id: value });
-}
-
-async function resolvePortfolio(value) {
-    if (!value) return null;
-
-    if (isObjectId(value)) {
-        const byId = await DoctorPortfolio.findById(value);
-        if (byId) return byId;
-    }
-
-    return DoctorPortfolio.findOne({ portfolio_id: value });
-}
-
-async function getDoctorPortfolioIds(user) {
-    const portfolios = await DoctorPortfolio.find({ user_id: user._id }).select('_id').lean();
-    return portfolios.map((portfolio) => portfolio._id);
+    const byId = isObjectId(value) ? await Model.findById(value) : null;
+    return byId || Model.findOne({ [publicField]: value });
 }
 
 async function doctorOwnsBooking(user, bookingId) {
-    if (!isObjectId(String(bookingId))) return false;
-
     const booking = await Booking.findById(bookingId).select('portfolio_id').lean();
     if (!booking) return false;
 
-    return Boolean(await DoctorPortfolio.exists({
-        _id: booking.portfolio_id,
-        user_id: user._id
-    }));
+    return Boolean(await DoctorPortfolio.exists({ _id: booking.portfolio_id, user_id: user._id }));
 }
 
 async function canAccessBookingItem(user, item) {
-    if (!user) return false;
     if (user.role === 'admin') return true;
     if (user.role === 'patient') return String(item.user_id) === String(user._id);
     if (user.role === 'doctor') return doctorOwnsBooking(user, item.booking_id);
     return false;
 }
 
-async function queueNumberTaken(bookingId, queueNumber, excludeId = null) {
-    const filter = {
-        booking_id: bookingId,
-        queue_number: queueNumber,
-        deleted_at: null
-    };
-
+async function queueNumberTaken(bookingId, queueNumber, excludeId) {
+    const filter = { booking_id: bookingId, queue_number: queueNumber, deleted_at: null };
     if (excludeId) filter._id = { $ne: excludeId };
 
     return Boolean(await BookingItem.exists(filter));
+}
+
+async function isSessionFull(booking, excludeId) {
+    if (!booking.total_patients) return false;
+
+    const filter = { booking_id: booking._id, deleted_at: null, status: { $nin: INACTIVE_STATUSES } };
+    if (excludeId) filter._id = { $ne: excludeId };
+
+    return (await BookingItem.countDocuments(filter)) >= Number(booking.total_patients);
 }
 
 async function logAudit(req, action, item, metadata = {}) {
@@ -210,916 +169,867 @@ async function sendCriticalEmail(userId, subject, html) {
     }
 }
 
-async function buildPrediction({ booking, patientUser, work, body }) {
-    const fallbackDuration = work && work.duration_session
-        ? work.duration_session
-        : DEFAULT_PREDICTION_MINUTES;
-
-    const fallback = {
-        status: 'fallback',
-        predicted_duration_minutes: fallbackDuration,
-        risk_level: 'normal',
-        predicted_at: new Date(),
-        data_quality: {
-            used_fallback_features: true,
-            missing_optional_fields: []
-        }
-    };
-
-    // Prediction is only requested when the patient consented and the AI
-    // service is actually present in the project.
-    if (body.consent !== true || typeof aiService.predictBooking !== 'function') {
-        return fallback;
-    }
-
-    try {
-        const features = {
-            booking_id: String(booking._id),
-            portfolio_id: String(booking.portfolio_id),
-            appointment_date: booking.appointment_date,
-            appointment_time: booking.appointment_time,
-            type: body.type,
-            patient_age: patientUser.birth_date
-                ? calculateAge(patientUser.birth_date)
-                : undefined,
-            patient_phone: patientUser.phone,
-            visit_reason_category: body.visit_reason_category,
-            problem_description: body.problem_description,
-            chronic_conditions: body.chronic_conditions,
-            service_duration_minutes: work ? work.duration_session : undefined
-        };
-
-        const result = await aiService.predictBooking(features);
-
-        if (!result || typeof result.predicted_duration_minutes !== 'number') {
-            return fallback;
-        }
-
-        const prediction = {
-            status: 'available',
-            predicted_duration_minutes: Math.max(0, Math.min(480, result.predicted_duration_minutes)),
-            risk_level: result.risk_level === 'high' ? 'high' : 'normal',
-            predicted_at: result.predicted_at ? new Date(result.predicted_at) : new Date(),
-            data_quality: result.data_quality || {
-                used_fallback_features: false,
-                missing_optional_fields: []
-            }
-        };
-
-        if (result.correlation_id) prediction.correlation_id = result.correlation_id;
-        if (typeof result.no_show_probability === 'number') {
-            prediction.no_show_probability = Math.max(0, Math.min(1, result.no_show_probability));
-        }
-        if (result.model_version) prediction.model_version = result.model_version;
-        if (result.feature_schema_version) {
-            prediction.feature_schema_version = result.feature_schema_version;
-        }
-
-        return prediction;
-    } catch (error) {
-        console.error('BookingItem AI prediction error:', error.message);
-        return fallback;
-    }
-}
-
-function buildReportUpdate(body) {
-    const report = body.report && typeof body.report === 'object' ? body.report : {};
-    const update = {};
-
-    const description = body.report_description !== undefined
-        ? body.report_description
-        : body.description !== undefined
-            ? body.description
-            : report.description;
-
-    const medicines = body.medicines !== undefined ? body.medicines : report.medicines;
-
-    if (description !== undefined) {
-        if (typeof description !== 'string') {
-            return { error: 'report description must be a string' };
-        }
-        if (description.trim().length > 2000) {
-            return { error: 'report description must be at most 2000 characters' };
-        }
-        update.description = description.trim();
-    }
-
-    if (medicines !== undefined) {
-        if (!Array.isArray(medicines) || medicines.length > 50) {
-            return { error: 'medicines must be an array of at most 50 items' };
-        }
-        if (medicines.some((medicine) => typeof medicine !== 'string' || medicine.trim().length > 100)) {
-            return { error: 'every medicine must be a string of at most 100 characters' };
-        }
-        update.medicines = medicines.map((medicine) => medicine.trim());
-    }
-
-    return { update };
-}
-
-async function upsertReport(item, update) {
-    const booking = await Booking.findById(item.booking_id).select('portfolio_id').lean();
-    if (!booking) return null;
-
-    const changes = update && Object.keys(update).length > 0
-        ? { $set: update }
-        : {
-            $setOnInsert: {
-                description: '',
-                medicines: []
-            }
-        };
-
-    return Report.findOneAndUpdate(
-        { user_id: item.user_id, portfolio_id: booking.portfolio_id },
-        changes,
-        { new: true, upsert: true, setDefaultsOnInsert: true }
-    );
-}
-
 // ==========================================
 // GET /api/booking-items
 // ==========================================
 exports.listBookingItems = async (req, res) => {
-    const { page, limit, skip } = parsePagination(req.query);
-    const {
-        booking_id,
-        user_id,
-        status,
-        type,
-        doctor_id,
-        date_from,
-        date_to,
-        q
-    } = req.query;
+    try {
+        const page = parsePositiveInteger(req.query.page) || 1;
+        const limit = Math.min(parsePositiveInteger(req.query.limit) || 20, 100);
+        const {
+            booking_id,
+            user_id,
+            status,
+            type,
+            doctor_id,
+            date_from,
+            date_to,
+            q
+        } = req.query;
 
-    const filter = {};
+        const filter = {};
 
-    const includeDeleted = req.user.role === 'admin' && req.query.include_deleted === 'true';
-    if (!includeDeleted) filter.deleted_at = null;
+        const includeDeleted = req.user.role === 'admin' && req.query.include_deleted === 'true';
+        if (!includeDeleted) filter.deleted_at = null;
 
-    if (booking_id !== undefined) {
-        if (!isObjectId(booking_id)) {
-            return res.status(400).json({ status: 'error', message: 'booking_id غير صالح' });
-        }
-        filter.booking_id = booking_id;
-    }
-
-    if (status !== undefined) {
-        if (!BOOKING_ITEM_STATUSES.includes(status)) {
-            return res.status(400).json({ status: 'error', message: 'حالة الحجز غير صالحة' });
-        }
-        filter.status = status;
-    }
-
-    if (type !== undefined) {
-        if (!BOOKING_ITEM_TYPES.includes(type)) {
-            return res.status(400).json({ status: 'error', message: 'نوع الحجز غير صالح' });
-        }
-        filter.type = type;
-    }
-
-    if (q) {
-        filter.$or = [
-            { patient_name: { $regex: q, $options: 'i' } },
-            { patient_phone: { $regex: q, $options: 'i' } }
-        ];
-    }
-
-    // Patients only see their own items. Admins can filter by any user and
-    // doctors can filter the patients of their own sessions.
-    if (req.user.role === 'patient') {
-        if (user_id !== undefined
-            && String(user_id) !== String(req.user.user_id)
-            && String(user_id) !== String(req.user._id)) {
-            return res.status(403).json({ status: 'error', message: 'لا تملك صلاحية لعرض حجوزات مستخدم آخر' });
-        }
-        filter.user_id = req.user._id;
-    } else if (user_id !== undefined) {
-        const targetUser = await resolveUser(user_id);
-        if (!targetUser) {
-            return res.status(404).json({ status: 'error', message: 'المستخدم غير موجود' });
-        }
-        filter.user_id = targetUser._id;
-    }
-
-    const dateFrom = date_from !== undefined ? parseDate(date_from, false) : null;
-    const dateTo = date_to !== undefined ? parseDate(date_to, true) : null;
-
-    if (date_from !== undefined && !dateFrom) {
-        return res.status(400).json({ status: 'error', message: 'date_from غير صالح' });
-    }
-    if (date_to !== undefined && !dateTo) {
-        return res.status(400).json({ status: 'error', message: 'date_to غير صالح' });
-    }
-    if (dateFrom && dateTo && dateFrom > dateTo) {
-        return res.status(400).json({ status: 'error', message: 'date_from يجب أن يكون قبل date_to' });
-    }
-
-    const bookingFilter = {};
-
-    if (dateFrom || dateTo) {
-        bookingFilter.appointment_date = {};
-        if (dateFrom) bookingFilter.appointment_date.$gte = dateFrom;
-        if (dateTo) bookingFilter.appointment_date.$lte = dateTo;
-    }
-
-    if (doctor_id !== undefined) {
-        const portfolio = await resolvePortfolio(doctor_id);
-        if (!portfolio) {
-            return res.status(404).json({ status: 'error', message: 'الدكتور غير موجود' });
-        }
-
-        if (req.user.role === 'doctor') {
-            const ownsPortfolio = await DoctorPortfolio.exists({
-                _id: portfolio._id,
-                user_id: req.user._id
-            });
-            if (!ownsPortfolio) {
-                return res.status(403).json({ status: 'error', message: 'لا تملك صلاحية لعرض حجوزات هذا الدكتور' });
+        if (booking_id !== undefined) {
+            if (!isObjectId(booking_id)) {
+                return res.status(400).json({ status: 'error', message: 'booking_id غير صالح' });
             }
+            filter.booking_id = booking_id;
         }
 
-        bookingFilter.portfolio_id = portfolio._id;
-    } else if (req.user.role === 'doctor') {
-        const portfolioIds = await getDoctorPortfolioIds(req.user);
-        bookingFilter.portfolio_id = { $in: portfolioIds };
-    }
+        if (status !== undefined) {
+            if (!BOOKING_ITEM_STATUSES.includes(status)) {
+                return res.status(400).json({ status: 'error', message: 'حالة الحجز غير صالحة' });
+            }
+            filter.status = status;
+        }
 
-    if (Object.keys(bookingFilter).length > 0) {
-        if (booking_id !== undefined) bookingFilter._id = booking_id;
+        if (type !== undefined) {
+            if (!BOOKING_ITEM_TYPES.includes(type)) {
+                return res.status(400).json({ status: 'error', message: 'نوع الحجز غير صالح' });
+            }
+            filter.type = type;
+        }
 
-        const bookingIds = await Booking.find(bookingFilter).distinct('_id');
-        filter.booking_id = { $in: bookingIds };
-    }
+        if (typeof q === 'string' && q) {
+            const search = { $regex: escapeRegex(q), $options: 'i' };
+            filter.$or = [{ patient_name: search }, { patient_phone: search }];
+        }
 
-    const sortField = SORTABLE_FIELDS.includes(req.query.sort)
-        ? req.query.sort
-        : 'createdAt';
-    const sortOrder = req.query.order === 'asc' ? 1 : -1;
+        // Patients only see their own items. Admins can filter by any user and
+        // doctors can filter the patients of their own sessions.
+        if (req.user.role !== 'admin' && req.user.role !== 'doctor') {
+            if (user_id !== undefined
+                && String(user_id) !== String(req.user.user_id)
+                && String(user_id) !== String(req.user._id)) {
+                return res.status(403).json({ status: 'error', message: 'لا تملك صلاحية لعرض حجوزات مستخدم آخر' });
+            }
+            filter.user_id = req.user._id;
+        } else if (user_id !== undefined) {
+            const targetUser = await findByAnyId(User, 'user_id', user_id);
+            if (!targetUser) {
+                return res.status(404).json({ status: 'error', message: 'المستخدم غير موجود' });
+            }
+            filter.user_id = targetUser._id;
+        }
 
-    const total = await BookingItem.countDocuments(filter);
-    const items = await BookingItem.find(filter)
-        .sort({ [sortField]: sortOrder })
-        .skip(skip)
-        .limit(limit)
-        .lean();
+        const dateFrom = date_from !== undefined ? parseDate(date_from, false) : null;
+        const dateTo = date_to !== undefined ? parseDate(date_to, true) : null;
 
-    const serialized = items.map(serializeBookingItem);
+        if (date_from !== undefined && !dateFrom) {
+            return res.status(400).json({ status: 'error', message: 'date_from غير صالح' });
+        }
+        if (date_to !== undefined && !dateTo) {
+            return res.status(400).json({ status: 'error', message: 'date_to غير صالح' });
+        }
+        if (dateFrom && dateTo && dateFrom > dateTo) {
+            return res.status(400).json({ status: 'error', message: 'date_from يجب أن يكون قبل date_to' });
+        }
 
-    return res.status(200).json({
-        status: 'success',
-        items: serialized,
-        page,
-        limit,
-        total,
-        data: {
+        const bookingFilter = {};
+
+        if (dateFrom || dateTo) {
+            bookingFilter.appointment_date = {};
+            if (dateFrom) bookingFilter.appointment_date.$gte = dateFrom;
+            if (dateTo) bookingFilter.appointment_date.$lte = dateTo;
+        }
+
+        if (doctor_id !== undefined) {
+            const portfolio = await findByAnyId(DoctorPortfolio, 'portfolio_id', doctor_id);
+            if (!portfolio) {
+                return res.status(404).json({ status: 'error', message: 'الدكتور غير موجود' });
+            }
+
+            if (req.user.role === 'doctor') {
+                const ownsPortfolio = await DoctorPortfolio.exists({
+                    _id: portfolio._id,
+                    user_id: req.user._id
+                });
+                if (!ownsPortfolio) {
+                    return res.status(403).json({ status: 'error', message: 'لا تملك صلاحية لعرض حجوزات هذا الدكتور' });
+                }
+            }
+
+            bookingFilter.portfolio_id = portfolio._id;
+        } else if (req.user.role === 'doctor') {
+            const portfolioIds = await DoctorPortfolio.find({ user_id: req.user._id }).distinct('_id');
+            bookingFilter.portfolio_id = { $in: portfolioIds };
+        }
+
+        if (Object.keys(bookingFilter).length > 0) {
+            if (booking_id !== undefined) bookingFilter._id = booking_id;
+
+            const bookingIds = await Booking.find(bookingFilter).distinct('_id');
+            filter.booking_id = { $in: bookingIds };
+        }
+
+        const sortField = SORTABLE_FIELDS.includes(req.query.sort)
+            ? req.query.sort
+            : 'createdAt';
+        const sortOrder = req.query.order === 'asc' ? 1 : -1;
+
+        const total = await BookingItem.countDocuments(filter);
+        const items = await BookingItem.find(filter)
+            .sort({ [sortField]: sortOrder })
+            .skip((page - 1) * limit)
+            .limit(limit)
+            .lean();
+
+        const serialized = items.map(serializeBookingItem);
+
+        return res.status(200).json({
+            status: 'success',
             items: serialized,
             page,
             limit,
-            total
-        }
-    });
+            total,
+            data: {
+                items: serialized,
+                page,
+                limit,
+                total
+            }
+        });
+    } catch (error) {
+        return handleError(res, 'listBookingItems', error);
+    }
 };
 
 // ==========================================
 // GET /api/booking-items/:id
 // ==========================================
 exports.getBookingItem = async (req, res) => {
-    const { id } = req.params;
+    try {
+        const { id } = req.params;
 
-    if (!isObjectId(id)) {
-        return res.status(400).json({ status: 'error', message: 'معرف الحجز غير صالح' });
+        if (!isObjectId(id)) {
+            return res.status(400).json({ status: 'error', message: 'معرف الحجز غير صالح' });
+        }
+
+        const item = await BookingItem.findById(id).lean();
+        const includeDeleted = req.user.role === 'admin' && req.query.include_deleted === 'true';
+
+        if (!item || (item.deleted_at && !includeDeleted) || !(await canAccessBookingItem(req.user, item))) {
+            return res.status(404).json({ status: 'error', message: 'عنصر الحجز غير موجود' });
+        }
+
+        return res.status(200).json({
+            status: 'success',
+            data: { booking_item: serializeBookingItem(item) }
+        });
+    } catch (error) {
+        return handleError(res, 'getBookingItem', error);
     }
-
-    const item = await BookingItem.findById(id).lean();
-    if (!item) {
-        return res.status(404).json({ status: 'error', message: 'عنصر الحجز غير موجود' });
-    }
-
-    const includeDeleted = req.user.role === 'admin' && req.query.include_deleted === 'true';
-    if (item.deleted_at && !includeDeleted) {
-        return res.status(404).json({ status: 'error', message: 'عنصر الحجز غير موجود' });
-    }
-
-    if (!(await canAccessBookingItem(req.user, item))) {
-        return res.status(404).json({ status: 'error', message: 'عنصر الحجز غير موجود' });
-    }
-
-    return res.status(200).json({
-        status: 'success',
-        data: { booking_item: serializeBookingItem(item) }
-    });
 };
 
 // ==========================================
 // POST /api/booking-items
 // ==========================================
 exports.createBookingItem = async (req, res) => {
-    const body = req.body || {};
-    const {
-        booking_id,
-        user_id,
-        queue_number,
-        type,
-        status,
-        work_id,
-        service_type,
-        visit_reason_category,
-        problem_description,
-        chronic_conditions
-    } = body;
+    try {
+        const body = req.body || {};
+        const {
+            booking_id,
+            user_id,
+            queue_number,
+            type,
+            status,
+            work_id,
+            service_type,
+            visit_reason_category,
+            problem_description,
+            chronic_conditions
+        } = body;
 
-    if (!isObjectId(booking_id)) {
-        return res.status(400).json({ status: 'error', message: 'booking_id مطلوب وغير صالح' });
-    }
-
-    if (!BOOKING_ITEM_TYPES.includes(type)) {
-        return res.status(400).json({ status: 'error', message: 'type مطلوب ويجب أن يكون booking أو consulting' });
-    }
-
-    const queueNumber = parsePositiveInteger(queue_number);
-    if (queueNumber === null) {
-        return res.status(400).json({ status: 'error', message: 'queue_number يجب أن يكون رقمًا صحيحًا موجبًا' });
-    }
-
-    if (status !== undefined && !BOOKING_ITEM_STATUSES.includes(status)) {
-        return res.status(400).json({ status: 'error', message: 'حالة الحجز غير صالحة' });
-    }
-
-    if (problem_description !== undefined
-        && (typeof problem_description !== 'string' || problem_description.trim().length > 1000)) {
-        return res.status(400).json({ status: 'error', message: 'problem_description يجب ألا يزيد عن 1000 حرف' });
-    }
-
-    if (chronic_conditions !== undefined
-        && (chronic_conditions === null
-            || typeof chronic_conditions !== 'object'
-            || Array.isArray(chronic_conditions))) {
-        return res.status(400).json({ status: 'error', message: 'chronic_conditions يجب أن يكون كائنًا' });
-    }
-
-    const optionalStringFields = [
-        ['patient_name', 200],
-        ['patient_phone', 30],
-        ['patient_address', 300],
-        ['service_type', 100],
-        ['visit_reason_category', 100],
-        ['consent_version', 50]
-    ];
-
-    for (const [field, maxLength] of optionalStringFields) {
-        if (body[field] !== undefined
-            && (typeof body[field] !== 'string' || body[field].trim().length > maxLength)) {
-            return res.status(400).json({ status: 'error', message: `${field} غير صالح` });
-        }
-    }
-
-    if (body.patient_age === '' || body.patient_age === null) {
-        return res.status(400).json({ status: 'error', message: 'patient_age غير صالح' });
-    }
-
-    if (body.patient_age !== undefined
-        && (!Number.isInteger(Number(body.patient_age))
-            || Number(body.patient_age) < 0
-            || Number(body.patient_age) > 120)) {
-        return res.status(400).json({ status: 'error', message: 'patient_age غير صالح' });
-    }
-
-    const booking = await Booking.findById(booking_id).lean();
-    if (!booking || booking.deleted_at) {
-        return res.status(404).json({ status: 'error', message: 'الجلسة غير موجودة' });
-    }
-
-    if (booking.status !== 'active') {
-        return res.status(409).json({ status: 'error', message: 'لا يمكن الحجز في جلسة غير نشطة' });
-    }
-
-    if (req.user.role === 'doctor' && !(await doctorOwnsBooking(req.user, booking._id))) {
-        return res.status(403).json({ status: 'error', message: 'لا تملك صلاحية لإضافة مرضى لهذه الجلسة' });
-    }
-
-    let patientUser;
-
-    if (req.user.role === 'patient') {
-        if (user_id !== undefined
-            && String(user_id) !== String(req.user.user_id)
-            && String(user_id) !== String(req.user._id)) {
-            return res.status(403).json({ status: 'error', message: 'لا يمكنك إضافة حجز لمستخدم آخر' });
-        }
-        patientUser = req.user;
-    } else {
-        if (user_id === undefined) {
-            return res.status(400).json({ status: 'error', message: 'user_id مطلوب' });
+        if (!isObjectId(booking_id)) {
+            return res.status(400).json({ status: 'error', message: 'booking_id مطلوب وغير صالح' });
         }
 
-        patientUser = await resolveUser(user_id);
-        if (!patientUser) {
-            return res.status(404).json({ status: 'error', message: 'المستخدم غير موجود' });
-        }
-        if (patientUser.role !== 'patient') {
-            return res.status(400).json({ status: 'error', message: 'user_id يجب أن يشير إلى مريض' });
-        }
-    }
-
-    const bookedCount = await BookingItem.countDocuments({
-        booking_id: booking._id,
-        deleted_at: null,
-        status: { $nin: ['rejected', 'cancelled'] }
-    });
-
-    if (booking.total_patients && bookedCount >= Number(booking.total_patients)) {
-        return res.status(409).json({ status: 'error', message: 'الجلسة ممتلئة' });
-    }
-
-    const duplicate = await BookingItem.findOne({
-        booking_id: booking._id,
-        user_id: patientUser._id
-    });
-
-    if (duplicate) {
-        return res.status(409).json({ status: 'error', message: 'المريض لديه حجز بالفعل في هذه الجلسة' });
-    }
-
-    if (await queueNumberTaken(booking._id, queueNumber)) {
-        return res.status(409).json({ status: 'error', message: 'رقم الدور مستخدم بالفعل في هذه الجلسة' });
-    }
-
-    let work = null;
-    if (work_id !== undefined) {
-        if (typeof work_id !== 'string' || !work_id.trim()) {
-            return res.status(400).json({ status: 'error', message: 'work_id غير صالح' });
+        if (!BOOKING_ITEM_TYPES.includes(type)) {
+            return res.status(400).json({ status: 'error', message: 'type مطلوب ويجب أن يكون booking أو consulting' });
         }
 
-        work = await DoctorWork.findOne({
-            work_id: work_id.trim(),
-            portfolio_id: booking.portfolio_id,
-            deleted_at: null
-        }).lean();
-
-        if (!work) {
-            return res.status(400).json({ status: 'error', message: 'الخدمة غير موجودة أو لا تنتمي لهذا الدكتور' });
+        const queueNumber = parsePositiveInteger(queue_number);
+        if (queueNumber === null) {
+            return res.status(400).json({ status: 'error', message: 'queue_number يجب أن يكون رقمًا صحيحًا موجبًا' });
         }
-    }
 
-    const patientAge = body.patient_age !== undefined
-        ? Number(body.patient_age)
-        : calculateAge(patientUser.birth_date);
+        if (status !== undefined && !BOOKING_ITEM_STATUSES.includes(status)) {
+            return res.status(400).json({ status: 'error', message: 'حالة الحجز غير صالحة' });
+        }
 
-    if (body.patient_age !== undefined
-        && (!Number.isInteger(patientAge) || patientAge < 0 || patientAge > 120)) {
-        return res.status(400).json({ status: 'error', message: 'patient_age غير صالح' });
-    }
+        if (problem_description !== undefined
+            && (typeof problem_description !== 'string' || problem_description.trim().length > 1000)) {
+            return res.status(400).json({ status: 'error', message: 'problem_description يجب ألا يزيد عن 1000 حرف' });
+        }
 
-    const prediction = await buildPrediction({
-        booking,
-        patientUser,
-        work,
-        body
-    });
+        if (chronic_conditions !== undefined
+            && (chronic_conditions === null
+                || typeof chronic_conditions !== 'object'
+                || Array.isArray(chronic_conditions))) {
+            return res.status(400).json({ status: 'error', message: 'chronic_conditions يجب أن يكون كائنًا' });
+        }
 
-    const itemData = {
-        booking_id: booking._id,
-        user_id: patientUser._id,
-        queue_number: queueNumber,
-        type,
-        status: status || 'pending',
-        patient_name: body.patient_name || patientUser.name,
-        patient_phone: body.patient_phone || patientUser.phone,
-        patient_address: body.patient_address || patientUser.address,
-        prediction
-    };
+        const optionalStringFields = [
+            ['patient_name', 200],
+            ['patient_phone', 30],
+            ['patient_address', 300],
+            ['service_type', 100],
+            ['visit_reason_category', 100],
+            ['consent_version', 50]
+        ];
 
-    if (patientAge !== undefined) itemData.patient_age = patientAge;
-    if (work_id !== undefined) itemData.work_id = work_id.trim();
-    if (service_type !== undefined) itemData.service_type = service_type;
-    if (visit_reason_category !== undefined) itemData.visit_reason_category = visit_reason_category;
-    if (problem_description !== undefined) itemData.problem_description = problem_description.trim();
-    if (chronic_conditions !== undefined) itemData.chronic_conditions = chronic_conditions;
+        for (const [field, maxLength] of optionalStringFields) {
+            if (body[field] !== undefined
+                && (typeof body[field] !== 'string' || body[field].trim().length > maxLength)) {
+                return res.status(400).json({ status: 'error', message: `${field} غير صالح` });
+            }
+        }
 
-    if (body.consent === true) {
-        itemData.consent_at = new Date();
-        itemData.consent_version = body.consent_version || 'v1';
-    }
+        if (body.patient_age !== undefined
+            && (body.patient_age === '' || body.patient_age === null
+                || !Number.isInteger(Number(body.patient_age))
+                || Number(body.patient_age) < 0
+                || Number(body.patient_age) > 120)) {
+            return res.status(400).json({ status: 'error', message: 'patient_age غير صالح' });
+        }
 
-    if (typeof body.confirmation_required === 'boolean') {
-        itemData.confirmation_required = body.confirmation_required;
-    } else if (prediction.risk_level === 'high') {
-        itemData.confirmation_required = true;
-    }
-
-    if (typeof body.deposit_required === 'boolean') {
-        itemData.deposit_required = body.deposit_required;
-    }
-
-    if (body.reminder_state !== undefined) {
-        if (!['none', 'sent', 'confirmed', 'declined'].includes(body.reminder_state)) {
+        if (body.reminder_state !== undefined
+            && !['none', 'sent', 'confirmed', 'declined'].includes(body.reminder_state)) {
             return res.status(400).json({ status: 'error', message: 'reminder_state غير صالح' });
         }
-        itemData.reminder_state = body.reminder_state;
-    }
 
-    let item;
+        const booking = await Booking.findById(booking_id).lean();
+        if (!booking || booking.deleted_at) {
+            return res.status(404).json({ status: 'error', message: 'الجلسة غير موجودة' });
+        }
 
-    try {
-        item = await BookingItem.create(itemData);
-    } catch (error) {
-        if (error && error.code === 11000) {
+        if (booking.status !== 'active') {
+            return res.status(409).json({ status: 'error', message: 'لا يمكن الحجز في جلسة غير نشطة' });
+        }
+
+        if (req.user.role === 'doctor' && !(await doctorOwnsBooking(req.user, booking._id))) {
+            return res.status(403).json({ status: 'error', message: 'لا تملك صلاحية لإضافة مرضى لهذه الجلسة' });
+        }
+
+        let patientUser;
+
+        if (req.user.role === 'patient') {
+            if (user_id !== undefined
+                && String(user_id) !== String(req.user.user_id)
+                && String(user_id) !== String(req.user._id)) {
+                return res.status(403).json({ status: 'error', message: 'لا يمكنك إضافة حجز لمستخدم آخر' });
+            }
+            patientUser = req.user;
+        } else {
+            if (user_id === undefined) {
+                return res.status(400).json({ status: 'error', message: 'user_id مطلوب' });
+            }
+
+            patientUser = await findByAnyId(User, 'user_id', user_id);
+            if (!patientUser) {
+                return res.status(404).json({ status: 'error', message: 'المستخدم غير موجود' });
+            }
+            if (patientUser.role !== 'patient') {
+                return res.status(400).json({ status: 'error', message: 'user_id يجب أن يشير إلى مريض' });
+            }
+        }
+
+        if (await isSessionFull(booking)) {
+            return res.status(409).json({ status: 'error', message: 'الجلسة ممتلئة' });
+        }
+
+        const duplicate = await BookingItem.findOne({
+            booking_id: booking._id,
+            user_id: patientUser._id
+        });
+
+        if (duplicate) {
             return res.status(409).json({ status: 'error', message: 'المريض لديه حجز بالفعل في هذه الجلسة' });
         }
-        throw error;
-    }
 
-    await logAudit(req, 'BOOKING_ITEM_CREATED', item, {
-        booking_id: String(booking._id),
-        user_id: String(patientUser._id),
-        queue_number: queueNumber,
-        prediction_status: prediction.status
-    });
-
-    const serialized = serializeBookingItem(item);
-
-    return res.status(201).json({
-        status: 'success',
-        message: 'تم إضافة المريض إلى الجلسة بنجاح',
-        data: {
-            booking_item: serialized,
-            prediction: serialized.prediction || prediction
+        if (await queueNumberTaken(booking._id, queueNumber)) {
+            return res.status(409).json({ status: 'error', message: 'رقم الدور مستخدم بالفعل في هذه الجلسة' });
         }
-    });
+
+        let work = null;
+        if (work_id !== undefined) {
+            if (typeof work_id !== 'string' || !work_id.trim()) {
+                return res.status(400).json({ status: 'error', message: 'work_id غير صالح' });
+            }
+
+            work = await DoctorWork.findOne({
+                work_id: work_id.trim(),
+                portfolio_id: booking.portfolio_id,
+                deleted_at: null
+            }).lean();
+
+            if (!work) {
+                return res.status(400).json({ status: 'error', message: 'الخدمة غير موجودة أو لا تنتمي لهذا الدكتور' });
+            }
+        }
+
+        const patientAge = body.patient_age !== undefined
+            ? Number(body.patient_age)
+            : calculateAge(patientUser.birth_date);
+
+        // Default prediction, replaced by the AI result when the patient consented.
+        let prediction = {
+            status: 'fallback',
+            predicted_duration_minutes: work?.duration_session || 20,
+            risk_level: 'normal',
+            predicted_at: new Date(),
+            data_quality: { used_fallback_features: true, missing_optional_fields: [] }
+        };
+
+        if (body.consent === true && typeof aiService.predictBooking === 'function') {
+            try {
+                const result = await aiService.predictBooking({
+                    booking_id: String(booking._id),
+                    portfolio_id: String(booking.portfolio_id),
+                    appointment_date: booking.appointment_date,
+                    appointment_time: booking.appointment_time,
+                    type,
+                    patient_age: calculateAge(patientUser.birth_date),
+                    patient_phone: patientUser.phone,
+                    visit_reason_category,
+                    problem_description,
+                    chronic_conditions,
+                    service_duration_minutes: work?.duration_session
+                });
+
+                if (typeof result?.predicted_duration_minutes === 'number') {
+                    prediction = {
+                        status: 'available',
+                        predicted_duration_minutes: Math.max(0, Math.min(480, result.predicted_duration_minutes)),
+                        risk_level: result.risk_level === 'high' ? 'high' : 'normal',
+                        predicted_at: result.predicted_at ? new Date(result.predicted_at) : new Date(),
+                        data_quality: result.data_quality || {
+                            used_fallback_features: false,
+                            missing_optional_fields: []
+                        }
+                    };
+
+                    if (typeof result.no_show_probability === 'number') {
+                        prediction.no_show_probability = Math.max(0, Math.min(1, result.no_show_probability));
+                    }
+                    for (const field of ['correlation_id', 'model_version', 'feature_schema_version']) {
+                        if (result[field]) prediction[field] = result[field];
+                    }
+                }
+            } catch (error) {
+                console.error('BookingItem AI prediction error:', error.message);
+            }
+        }
+
+        // Patients cannot accept their own booking or change staff-only settings.
+        const isStaff = req.user.role !== 'patient';
+
+        const itemData = {
+            booking_id: booking._id,
+            user_id: patientUser._id,
+            queue_number: queueNumber,
+            type,
+            status: (isStaff && status) || 'pending',
+            patient_name: body.patient_name || patientUser.name,
+            patient_phone: body.patient_phone || patientUser.phone,
+            patient_address: body.patient_address || patientUser.address,
+            prediction
+        };
+
+        if (patientAge !== undefined) itemData.patient_age = patientAge;
+        if (work_id !== undefined) itemData.work_id = work_id.trim();
+        if (service_type !== undefined) itemData.service_type = service_type;
+        if (visit_reason_category !== undefined) itemData.visit_reason_category = visit_reason_category;
+        if (problem_description !== undefined) itemData.problem_description = problem_description.trim();
+        if (chronic_conditions !== undefined) itemData.chronic_conditions = chronic_conditions;
+
+        if (body.consent === true) {
+            itemData.consent_at = new Date();
+            itemData.consent_version = body.consent_version || 'v1';
+        }
+
+        if (isStaff && typeof body.confirmation_required === 'boolean') {
+            itemData.confirmation_required = body.confirmation_required;
+        } else if (prediction.risk_level === 'high') {
+            itemData.confirmation_required = true;
+        }
+
+        if (isStaff && typeof body.deposit_required === 'boolean') {
+            itemData.deposit_required = body.deposit_required;
+        }
+
+        if (isStaff && body.reminder_state !== undefined) {
+            itemData.reminder_state = body.reminder_state;
+        }
+
+        let item;
+
+        try {
+            item = await BookingItem.create(itemData);
+        } catch (error) {
+            if (error && error.code === 11000) {
+                return res.status(409).json({ status: 'error', message: 'المريض لديه حجز بالفعل في هذه الجلسة' });
+            }
+            throw error;
+        }
+
+        await logAudit(req, 'BOOKING_ITEM_CREATED', item, {
+            booking_id: String(booking._id),
+            user_id: String(patientUser._id),
+            queue_number: queueNumber,
+            prediction_status: prediction.status
+        });
+
+        const serialized = serializeBookingItem(item);
+
+        return res.status(201).json({
+            status: 'success',
+            message: 'تم إضافة المريض إلى الجلسة بنجاح',
+            data: {
+                booking_item: serialized,
+                prediction: serialized.prediction || prediction
+            }
+        });
+    } catch (error) {
+        return handleError(res, 'createBookingItem', error);
+    }
 };
 
 // ==========================================
 // PATCH /api/booking-items/:id
 // ==========================================
 exports.updateBookingItem = async (req, res) => {
-    const { id } = req.params;
-    const body = req.body || {};
+    try {
+        const { id } = req.params;
+        const body = req.body || {};
 
-    if (!isObjectId(id)) {
-        return res.status(400).json({ status: 'error', message: 'معرف الحجز غير صالح' });
-    }
-
-    if (body.status === undefined && body.queue_number === undefined) {
-        return res.status(400).json({ status: 'error', message: 'يجب إرسال status أو queue_number على الأقل' });
-    }
-
-    if (body.status !== undefined && !BOOKING_ITEM_STATUSES.includes(body.status)) {
-        return res.status(400).json({ status: 'error', message: 'حالة الحجز غير صالحة' });
-    }
-
-    let queueNumber;
-    if (body.queue_number !== undefined) {
-        queueNumber = parsePositiveInteger(body.queue_number);
-        if (queueNumber === null) {
-            return res.status(400).json({ status: 'error', message: 'queue_number يجب أن يكون رقمًا صحيحًا موجبًا' });
+        if (!isObjectId(id)) {
+            return res.status(400).json({ status: 'error', message: 'معرف الحجز غير صالح' });
         }
-    }
 
-    const item = await BookingItem.findById(id);
-    if (!item || item.deleted_at) {
-        return res.status(404).json({ status: 'error', message: 'عنصر الحجز غير موجود' });
-    }
-
-    if (req.user.role !== 'admin' && !(await doctorOwnsBooking(req.user, item.booking_id))) {
-        return res.status(403).json({ status: 'error', message: 'لا تملك صلاحية لتعديل هذا الحجز' });
-    }
-
-    if (queueNumber !== undefined) {
-        if (await queueNumberTaken(item.booking_id, queueNumber, item._id)) {
-            return res.status(409).json({ status: 'error', message: 'رقم الدور مستخدم بالفعل في هذه الجلسة' });
+        if (body.status === undefined && body.queue_number === undefined) {
+            return res.status(400).json({ status: 'error', message: 'يجب إرسال status أو queue_number على الأقل' });
         }
-        item.queue_number = queueNumber;
-    }
 
-    const previousStatus = item.status;
+        if (body.status !== undefined && !BOOKING_ITEM_STATUSES.includes(body.status)) {
+            return res.status(400).json({ status: 'error', message: 'حالة الحجز غير صالحة' });
+        }
 
-    if (body.status !== undefined) {
-        item.status = body.status;
-
-        if (body.status === 'completed') {
-            const now = new Date();
-            item.completed_at = item.completed_at || now;
-            item.actual_ended_at = item.actual_ended_at || now;
-
-            if (item.actual_started_at && item.actual_duration_minutes === undefined) {
-                const duration = calculateDuration(item.actual_started_at, item.actual_ended_at);
-                if (duration !== undefined) item.actual_duration_minutes = duration;
+        let queueNumber;
+        if (body.queue_number !== undefined) {
+            queueNumber = parsePositiveInteger(body.queue_number);
+            if (queueNumber === null) {
+                return res.status(400).json({ status: 'error', message: 'queue_number يجب أن يكون رقمًا صحيحًا موجبًا' });
             }
-        } else {
-            item.completed_at = null;
         }
+
+        const item = await BookingItem.findById(id);
+        if (!item || item.deleted_at) {
+            return res.status(404).json({ status: 'error', message: 'عنصر الحجز غير موجود' });
+        }
+
+        if (req.user.role !== 'admin' && !(await doctorOwnsBooking(req.user, item.booking_id))) {
+            return res.status(403).json({ status: 'error', message: 'لا تملك صلاحية لتعديل هذا الحجز' });
+        }
+
+        if (queueNumber !== undefined) {
+            if (await queueNumberTaken(item.booking_id, queueNumber, item._id)) {
+                return res.status(409).json({ status: 'error', message: 'رقم الدور مستخدم بالفعل في هذه الجلسة' });
+            }
+            item.queue_number = queueNumber;
+        }
+
+        const previousStatus = item.status;
+
+        if (body.status !== undefined) {
+            if (body.status === 'completed' && !['accepted', 'completed'].includes(previousStatus)) {
+                return res.status(409).json({ status: 'error', message: 'لا يمكن إكمال حجز غير مقبول' });
+            }
+
+            // Re-activating a rejected/cancelled item takes a seat again.
+            if (INACTIVE_STATUSES.includes(previousStatus) && !INACTIVE_STATUSES.includes(body.status)) {
+                const booking = await Booking.findById(item.booking_id).lean();
+                if (booking && await isSessionFull(booking, item._id)) {
+                    return res.status(409).json({ status: 'error', message: 'الجلسة ممتلئة' });
+                }
+                item.no_show = false;
+            }
+
+            item.status = body.status;
+
+            if (body.status === 'completed') {
+                const now = new Date();
+                item.completed_at = item.completed_at || now;
+                item.actual_ended_at = item.actual_ended_at || now;
+
+                if (item.actual_started_at && item.actual_duration_minutes === undefined) {
+                    const duration = calculateDuration(item.actual_started_at, item.actual_ended_at);
+                    if (duration !== undefined) item.actual_duration_minutes = duration;
+                }
+            } else {
+                item.completed_at = null;
+            }
+        }
+
+        await item.save();
+
+        if (body.status === 'accepted' && previousStatus !== 'accepted') {
+            await notifyInApp(
+                item.user_id,
+                'booking_accepted',
+                'تم قبول حجزك',
+                `تم قبول حجزك. رقم دورك هو ${item.queue_number}.`,
+                item
+            );
+
+            void sendCriticalEmail(
+                item.user_id,
+                'تم قبول حجزك',
+                `<p>تم قبول حجزك. رقم دورك هو <strong>${item.queue_number}</strong>.</p>`
+            );
+        }
+
+        await logAudit(req, 'BOOKING_ITEM_UPDATED', item, {
+            previous_status: previousStatus,
+            new_status: item.status,
+            queue_number: item.queue_number
+        });
+
+        return res.status(200).json({
+            status: 'success',
+            message: 'تم تحديث عنصر الحجز بنجاح',
+            data: { booking_item: serializeBookingItem(item) }
+        });
+    } catch (error) {
+        return handleError(res, 'updateBookingItem', error);
     }
-
-    await item.save();
-
-    if (body.status === 'accepted' && previousStatus !== 'accepted') {
-        await notifyInApp(
-            item.user_id,
-            'booking_accepted',
-            'تم قبول حجزك',
-            `تم قبول حجزك. رقم دورك هو ${item.queue_number}.`,
-            item
-        );
-
-        void sendCriticalEmail(
-            item.user_id,
-            'تم قبول حجزك',
-            `<p>تم قبول حجزك. رقم دورك هو <strong>${item.queue_number}</strong>.</p>`
-        );
-    }
-
-    await logAudit(req, 'BOOKING_ITEM_UPDATED', item, {
-        previous_status: previousStatus,
-        new_status: item.status,
-        queue_number: item.queue_number
-    });
-
-    return res.status(200).json({
-        status: 'success',
-        message: 'تم تحديث عنصر الحجز بنجاح',
-        data: { booking_item: serializeBookingItem(item) }
-    });
 };
 
 // ==========================================
 // PATCH /api/booking-items/:id/complete
 // ==========================================
 exports.completeBookingItem = async (req, res) => {
-    const { id } = req.params;
-    const body = req.body || {};
+    try {
+        const { id } = req.params;
+        const body = req.body || {};
 
-    if (!isObjectId(id)) {
-        return res.status(400).json({ status: 'error', message: 'معرف الحجز غير صالح' });
-    }
-
-    const item = await BookingItem.findById(id);
-    if (!item || item.deleted_at) {
-        return res.status(404).json({ status: 'error', message: 'عنصر الحجز غير موجود' });
-    }
-
-    if (req.user.role !== 'admin' && !(await doctorOwnsBooking(req.user, item.booking_id))) {
-        return res.status(403).json({ status: 'error', message: 'لا تملك صلاحية لإكمال هذا الحجز' });
-    }
-
-    if (item.status !== 'accepted') {
-        return res.status(409).json({ status: 'error', message: 'لا يمكن إكمال حجز غير مقبول' });
-    }
-
-    let startedAt = item.actual_started_at;
-    if (body.actual_started_at !== undefined) {
-        startedAt = parseDate(body.actual_started_at);
-        if (!startedAt) {
-            return res.status(400).json({ status: 'error', message: 'actual_started_at غير صالح' });
+        if (!isObjectId(id)) {
+            return res.status(400).json({ status: 'error', message: 'معرف الحجز غير صالح' });
         }
-    }
 
-    let endedAt = new Date();
-    if (body.actual_ended_at !== undefined) {
-        endedAt = parseDate(body.actual_ended_at);
-        if (!endedAt) {
-            return res.status(400).json({ status: 'error', message: 'actual_ended_at غير صالح' });
+        const item = await BookingItem.findById(id);
+        if (!item || item.deleted_at) {
+            return res.status(404).json({ status: 'error', message: 'عنصر الحجز غير موجود' });
         }
-    }
 
-    if (startedAt && endedAt < startedAt) {
-        return res.status(400).json({ status: 'error', message: 'actual_ended_at يجب أن يكون بعد actual_started_at' });
-    }
-
-    let duration;
-    if (body.actual_duration_minutes !== undefined) {
-        duration = Number(body.actual_duration_minutes);
-        if (!Number.isFinite(duration) || duration < 0) {
-            return res.status(400).json({ status: 'error', message: 'actual_duration_minutes غير صالح' });
+        if (req.user.role !== 'admin' && !(await doctorOwnsBooking(req.user, item.booking_id))) {
+            return res.status(403).json({ status: 'error', message: 'لا تملك صلاحية لإكمال هذا الحجز' });
         }
-    } else {
-        duration = calculateDuration(startedAt, endedAt);
-    }
 
-    let noShow = false;
-    if (body.no_show !== undefined) {
-        noShow = body.no_show === true || body.no_show === 'true';
-    }
-
-    const reportResult = buildReportUpdate(body);
-    if (reportResult.error) {
-        return res.status(400).json({ status: 'error', message: reportResult.error });
-    }
-
-    item.status = 'completed';
-    item.completed_at = new Date();
-    item.actual_started_at = startedAt || null;
-    item.actual_ended_at = endedAt;
-    item.no_show = noShow;
-
-    if (duration !== undefined) item.actual_duration_minutes = duration;
-
-    await item.save();
-
-    const report = await upsertReport(item, reportResult.update);
-
-    await notifyInApp(
-        item.user_id,
-        'queue_update',
-        'تمت زيارتك',
-        'تم إكمال زيارتك بنجاح. نتمنى لك الشفاء العاجل.',
-        item
-    );
-
-    await logAudit(req, 'BOOKING_ITEM_COMPLETED', item, {
-        actual_duration_minutes: item.actual_duration_minutes || null,
-        no_show: item.no_show
-    });
-
-    return res.status(200).json({
-        status: 'success',
-        message: 'تم إكمال الحجز بنجاح',
-        data: {
-            booking_item: serializeBookingItem(item),
-            report
+        if (item.status !== 'accepted') {
+            return res.status(409).json({ status: 'error', message: 'لا يمكن إكمال حجز غير مقبول' });
         }
-    });
+
+        let startedAt = item.actual_started_at;
+        if (body.actual_started_at !== undefined) {
+            startedAt = parseDate(body.actual_started_at);
+            if (!startedAt) {
+                return res.status(400).json({ status: 'error', message: 'actual_started_at غير صالح' });
+            }
+        }
+
+        let endedAt = new Date();
+        if (body.actual_ended_at !== undefined) {
+            endedAt = parseDate(body.actual_ended_at);
+            if (!endedAt) {
+                return res.status(400).json({ status: 'error', message: 'actual_ended_at غير صالح' });
+            }
+        }
+
+        if (startedAt && endedAt < startedAt) {
+            return res.status(400).json({ status: 'error', message: 'actual_ended_at يجب أن يكون بعد actual_started_at' });
+        }
+
+        let duration;
+        if (body.actual_duration_minutes !== undefined) {
+            duration = Number(body.actual_duration_minutes);
+            if (body.actual_duration_minutes === null || body.actual_duration_minutes === ''
+                || !Number.isFinite(duration) || duration < 0) {
+                return res.status(400).json({ status: 'error', message: 'actual_duration_minutes غير صالح' });
+            }
+        } else {
+            duration = calculateDuration(startedAt, endedAt);
+        }
+
+        // Report fields can be sent at the top level or inside "report".
+        const description = body.report_description ?? body.description ?? body.report?.description;
+        const medicines = body.medicines ?? body.report?.medicines;
+        const reportUpdate = {};
+
+        if (description !== undefined) {
+            if (typeof description !== 'string') {
+                return res.status(400).json({ status: 'error', message: 'report description must be a string' });
+            }
+            if (description.trim().length > 2000) {
+                return res.status(400).json({ status: 'error', message: 'report description must be at most 2000 characters' });
+            }
+            reportUpdate.description = description.trim();
+        }
+
+        if (medicines !== undefined) {
+            if (!Array.isArray(medicines) || medicines.length > 50) {
+                return res.status(400).json({ status: 'error', message: 'medicines must be an array of at most 50 items' });
+            }
+            if (medicines.some((medicine) => typeof medicine !== 'string' || medicine.trim().length > 100)) {
+                return res.status(400).json({ status: 'error', message: 'every medicine must be a string of at most 100 characters' });
+            }
+            reportUpdate.medicines = medicines.map((medicine) => medicine.trim());
+        }
+
+        item.status = 'completed';
+        item.completed_at = new Date();
+        item.actual_started_at = startedAt || null;
+        item.actual_ended_at = endedAt;
+        item.no_show = body.no_show === true || body.no_show === 'true';
+
+        if (duration !== undefined) item.actual_duration_minutes = duration;
+
+        await item.save();
+
+        const booking = await Booking.findById(item.booking_id).select('portfolio_id').lean();
+        const report = booking && await Report.findOneAndUpdate(
+            { user_id: item.user_id, portfolio_id: booking.portfolio_id },
+            Object.keys(reportUpdate).length
+                ? { $set: reportUpdate }
+                : { $setOnInsert: { description: '', medicines: [] } },
+            { new: true, upsert: true, setDefaultsOnInsert: true }
+        );
+
+        await notifyInApp(
+            item.user_id,
+            'queue_update',
+            'تمت زيارتك',
+            'تم إكمال زيارتك بنجاح. نتمنى لك الشفاء العاجل.',
+            item
+        );
+
+        await logAudit(req, 'BOOKING_ITEM_COMPLETED', item, {
+            actual_duration_minutes: item.actual_duration_minutes ?? null,
+            no_show: item.no_show
+        });
+
+        return res.status(200).json({
+            status: 'success',
+            message: 'تم إكمال الحجز بنجاح',
+            data: {
+                booking_item: serializeBookingItem(item),
+                report
+            }
+        });
+    } catch (error) {
+        return handleError(res, 'completeBookingItem', error);
+    }
 };
 
 // ==========================================
 // PATCH /api/booking-items/:id/no-show
 // ==========================================
 exports.markBookingItemNoShow = async (req, res) => {
-    const { id } = req.params;
-    const body = req.body || {};
+    try {
+        const { id } = req.params;
+        const body = req.body || {};
 
-    if (!isObjectId(id)) {
-        return res.status(400).json({ status: 'error', message: 'معرف الحجز غير صالح' });
-    }
+        if (!isObjectId(id)) {
+            return res.status(400).json({ status: 'error', message: 'معرف الحجز غير صالح' });
+        }
 
-    if (body.reason !== undefined
-        && (typeof body.reason !== 'string' || body.reason.trim().length > 500)) {
-        return res.status(400).json({ status: 'error', message: 'reason يجب ألا يزيد عن 500 حرف' });
-    }
+        if (body.reason !== undefined
+            && (typeof body.reason !== 'string' || body.reason.trim().length > 500)) {
+            return res.status(400).json({ status: 'error', message: 'reason يجب ألا يزيد عن 500 حرف' });
+        }
 
-    const item = await BookingItem.findById(id);
-    if (!item || item.deleted_at) {
-        return res.status(404).json({ status: 'error', message: 'عنصر الحجز غير موجود' });
-    }
+        const item = await BookingItem.findById(id);
+        if (!item || item.deleted_at) {
+            return res.status(404).json({ status: 'error', message: 'عنصر الحجز غير موجود' });
+        }
 
-    if (req.user.role !== 'admin' && !(await doctorOwnsBooking(req.user, item.booking_id))) {
-        return res.status(403).json({ status: 'error', message: 'لا تملك صلاحية لتعديل هذا الحجز' });
-    }
+        if (req.user.role !== 'admin' && !(await doctorOwnsBooking(req.user, item.booking_id))) {
+            return res.status(403).json({ status: 'error', message: 'لا تملك صلاحية لتعديل هذا الحجز' });
+        }
 
-    if (['completed', 'rejected'].includes(item.status) || item.no_show) {
-        return res.status(409).json({ status: 'error', message: 'لا يمكن تسجيل عدم حضور لهذا الحجز' });
-    }
+        if (['completed', 'rejected', 'cancelled'].includes(item.status) || item.no_show) {
+            return res.status(409).json({ status: 'error', message: 'لا يمكن تسجيل عدم حضور لهذا الحجز' });
+        }
 
-    const reason = body.reason !== undefined ? body.reason.trim() : '';
+        const reason = body.reason !== undefined ? body.reason.trim() : '';
 
-    item.status = 'cancelled';
-    item.no_show = true;
-    item.completed_at = null;
-    if (reason) item.cancellation_reason = reason;
+        item.status = 'cancelled';
+        item.no_show = true;
+        item.completed_at = null;
+        if (reason) item.cancellation_reason = reason;
 
-    await item.save();
+        await item.save();
 
-    await notifyInApp(
-        item.user_id,
-        'appointment_cancelled',
-        'تم إلغاء موعدك',
-        reason || 'تم تسجيل عدم حضورك، وتم إلغاء موعدك.',
-        item
-    );
-
-    void sendCriticalEmail(
-        item.user_id,
-        'تم إلغاء موعدك',
-        `<p>${reason || 'تم تسجيل عدم حضورك، وتم إلغاء موعدك.'}</p>`
-    );
-
-    const nextItem = await BookingItem.findOne({
-        booking_id: item.booking_id,
-        deleted_at: null,
-        status: { $in: ['pending', 'accepted'] },
-        queue_number: { $gt: item.queue_number }
-    })
-        .sort({ queue_number: 1 })
-        .lean();
-
-    if (nextItem) {
         await notifyInApp(
-            nextItem.user_id,
-            'queue_update',
-            'اقترب دورك',
-            `اقترب دورك في قائمة الانتظار. رقم دورك هو ${nextItem.queue_number}.`,
-            nextItem
+            item.user_id,
+            'appointment_cancelled',
+            'تم إلغاء موعدك',
+            reason || 'تم تسجيل عدم حضورك، وتم إلغاء موعدك.',
+            item
         );
+
+        void sendCriticalEmail(
+            item.user_id,
+            'تم إلغاء موعدك',
+            `<p>${escapeHtml(reason) || 'تم تسجيل عدم حضورك، وتم إلغاء موعدك.'}</p>`
+        );
+
+        const nextItem = await BookingItem.findOne({
+            booking_id: item.booking_id,
+            deleted_at: null,
+            status: { $in: ['pending', 'accepted'] },
+            queue_number: { $gt: item.queue_number }
+        })
+            .sort({ queue_number: 1 })
+            .lean();
+
+        if (nextItem) {
+            await notifyInApp(
+                nextItem.user_id,
+                'queue_update',
+                'اقترب دورك',
+                `اقترب دورك في قائمة الانتظار. رقم دورك هو ${nextItem.queue_number}.`,
+                nextItem
+            );
+        }
+
+        await logAudit(req, 'BOOKING_ITEM_NO_SHOW', item, {
+            reason: reason || null,
+            next_booking_item_id: nextItem ? String(nextItem._id) : null
+        });
+
+        return res.status(200).json({
+            status: 'success',
+            message: 'تم تسجيل عدم الحضور بنجاح',
+            data: { booking_item: serializeBookingItem(item) }
+        });
+    } catch (error) {
+        return handleError(res, 'markBookingItemNoShow', error);
     }
-
-    await logAudit(req, 'BOOKING_ITEM_NO_SHOW', item, {
-        reason: reason || null,
-        next_booking_item_id: nextItem ? String(nextItem._id) : null
-    });
-
-    return res.status(200).json({
-        status: 'success',
-        message: 'تم تسجيل عدم الحضور بنجاح',
-        data: { booking_item: serializeBookingItem(item) }
-    });
 };
 
 // ==========================================
 // DELETE /api/booking-items/:id
 // ==========================================
 exports.deleteBookingItem = async (req, res) => {
-    const { id } = req.params;
+    try {
+        const { id } = req.params;
 
-    if (!isObjectId(id)) {
-        return res.status(400).json({ status: 'error', message: 'معرف الحجز غير صالح' });
+        if (!isObjectId(id)) {
+            return res.status(400).json({ status: 'error', message: 'معرف الحجز غير صالح' });
+        }
+
+        const item = await BookingItem.findById(id);
+        if (!item || !(await canAccessBookingItem(req.user, item))) {
+            return res.status(404).json({ status: 'error', message: 'عنصر الحجز غير موجود' });
+        }
+
+        if (item.deleted_at) {
+            return res.status(409).json({ status: 'error', message: 'عنصر الحجز محذوف بالفعل' });
+        }
+
+        item.deleted_at = new Date();
+        item.deleted_by = req.user._id;
+
+        await item.save();
+
+        await logAudit(req, 'BOOKING_ITEM_DELETED', item, {
+            booking_id: String(item.booking_id),
+            user_id: String(item.user_id)
+        });
+
+        return res.status(200).json({
+            status: 'success',
+            message: 'تم حذف عنصر الحجز بنجاح',
+            data: { booking_item: serializeBookingItem(item) }
+        });
+    } catch (error) {
+        return handleError(res, 'deleteBookingItem', error);
     }
-
-    const item = await BookingItem.findById(id);
-    if (!item) {
-        return res.status(404).json({ status: 'error', message: 'عنصر الحجز غير موجود' });
-    }
-
-    if (item.deleted_at) {
-        return res.status(409).json({ status: 'error', message: 'عنصر الحجز محذوف بالفعل' });
-    }
-
-    item.deleted_at = new Date();
-    item.deleted_by = req.user._id;
-
-    await item.save();
-
-    await logAudit(req, 'BOOKING_ITEM_DELETED', item, {
-        booking_id: String(item.booking_id),
-        user_id: String(item.user_id)
-    });
-
-    return res.status(200).json({
-        status: 'success',
-        message: 'تم حذف عنصر الحجز بنجاح',
-        data: { booking_item: serializeBookingItem(item) }
-    });
 };
 
 // ==========================================
 // PATCH /api/booking-items/:id/restore
 // ==========================================
 exports.restoreBookingItem = async (req, res) => {
-    const { id } = req.params;
+    try {
+        const { id } = req.params;
 
-    if (!isObjectId(id)) {
-        return res.status(400).json({ status: 'error', message: 'معرف الحجز غير صالح' });
+        if (!isObjectId(id)) {
+            return res.status(400).json({ status: 'error', message: 'معرف الحجز غير صالح' });
+        }
+
+        const item = await BookingItem.findById(id);
+        if (!item || !(await canAccessBookingItem(req.user, item))) {
+            return res.status(404).json({ status: 'error', message: 'عنصر الحجز غير موجود' });
+        }
+
+        if (!item.deleted_at) {
+            return res.status(400).json({ status: 'error', message: 'عنصر الحجز غير محذوف' });
+        }
+
+        const booking = await Booking.findById(item.booking_id).lean();
+        if (!booking || booking.deleted_at || booking.status === 'cancelled') {
+            return res.status(409).json({ status: 'error', message: 'لا يمكن استرجاع الحجز لأن الجلسة ملغاة أو غير موجودة' });
+        }
+
+        if (await queueNumberTaken(item.booking_id, item.queue_number, item._id)) {
+            return res.status(409).json({ status: 'error', message: 'رقم الدور مستخدم بالفعل في هذه الجلسة' });
+        }
+
+        if (!INACTIVE_STATUSES.includes(item.status) && await isSessionFull(booking, item._id)) {
+            return res.status(409).json({ status: 'error', message: 'لا يمكن استرجاع الحجز لأن الجلسة ممتلئة' });
+        }
+
+        item.deleted_at = null;
+        item.deleted_by = null;
+
+        await item.save();
+
+        await logAudit(req, 'BOOKING_ITEM_RESTORED', item, {
+            booking_id: String(item.booking_id),
+            user_id: String(item.user_id)
+        });
+
+        return res.status(200).json({
+            status: 'success',
+            message: 'تم استرجاع عنصر الحجز بنجاح',
+            data: { booking_item: serializeBookingItem(item) }
+        });
+    } catch (error) {
+        return handleError(res, 'restoreBookingItem', error);
     }
-
-    const item = await BookingItem.findById(id);
-    if (!item) {
-        return res.status(404).json({ status: 'error', message: 'عنصر الحجز غير موجود' });
-    }
-
-    if (!item.deleted_at) {
-        return res.status(400).json({ status: 'error', message: 'عنصر الحجز غير محذوف' });
-    }
-
-    const booking = await Booking.findById(item.booking_id).lean();
-    if (!booking || booking.deleted_at || booking.status === 'cancelled') {
-        return res.status(409).json({ status: 'error', message: 'لا يمكن استرجاع الحجز لأن الجلسة ملغاة أو غير موجودة' });
-    }
-
-    const queueConflict = await BookingItem.findOne({
-        _id: { $ne: item._id },
-        booking_id: item.booking_id,
-        queue_number: item.queue_number,
-        deleted_at: null,
-        status: { $in: ['pending', 'accepted', 'completed'] }
-    }).lean();
-
-    if (queueConflict) {
-        return res.status(409).json({ status: 'error', message: 'رقم الدور مستخدم بالفعل في هذه الجلسة' });
-    }
-
-    const bookedCount = await BookingItem.countDocuments({
-        _id: { $ne: item._id },
-        booking_id: item.booking_id,
-        deleted_at: null,
-        status: { $nin: ['rejected', 'cancelled'] }
-    });
-
-    if (booking.total_patients && bookedCount >= Number(booking.total_patients)) {
-        return res.status(409).json({ status: 'error', message: 'لا يمكن استرجاع الحجز لأن الجلسة ممتلئة' });
-    }
-
-    item.deleted_at = null;
-    item.deleted_by = null;
-
-    await item.save();
-
-    await logAudit(req, 'BOOKING_ITEM_RESTORED', item, {
-        booking_id: String(item.booking_id),
-        user_id: String(item.user_id)
-    });
-
-    return res.status(200).json({
-        status: 'success',
-        message: 'تم استرجاع عنصر الحجز بنجاح',
-        data: { booking_item: serializeBookingItem(item) }
-    });
 };
