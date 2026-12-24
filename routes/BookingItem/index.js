@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 // ==========================================
 // MODULE: BOOKING ITEM
 // Mounted in routes/index.js as:
@@ -12,6 +13,10 @@
 // ==========================================
 // RENDER ROUTES (EJS Pages)
 // ==========================================
+const router = require('express').Router();
+router.use('/api/booking-items', require('./BookingItem.apis.js'));
+
+module.exports = router;
 
 // GET /patient/queue/:bookingItemId
 // Render the live queue page of one booking item.

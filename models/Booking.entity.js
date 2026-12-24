@@ -28,6 +28,13 @@ const bookingSchema = new mongoose.Schema(
       required: true,
       trim: true
     },
+    type: {
+      type: String,
+      required: true,
+      enum: ['booking', 'consulting'],
+      default: 'booking',
+      trim: true
+    },
     deleted_at: {
       type: Date,
       default: null
