@@ -1,17 +1,17 @@
-# Graph Report - doctory  (2026-12-04)
+# Graph Report - doctory  (2026-12-26)
 
 ## Corpus Check
-- 309 files · ~122,466 words
+- 311 files · ~137,063 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: (none) 3, .example 1, .dev 1)
 
 ## Summary
-- 1436 nodes · 1505 edges · 232 communities (82 shown, 150 thin omitted)
-- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 77 edges (avg confidence: 0.88)
+- 1573 nodes · 1830 edges · 231 communities (95 shown, 136 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 78 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `2b457f69`
+- Built from commit: `3228d2a9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -68,18 +68,18 @@
 - 8. Change Password — From Settings
 - train.py
 - 📋 Scenarios
-- env-config.js
+- db.js
 - 4. Prompts
 - pages
 - 11. Extra Common Scenarios
-- 2. Login
+- env-config.js
 - 6. Logout
 - joi
 - 📄 Pages
 - 🚀 Running the Project
 - core.js
 - Patient User Flow
-- helmet.js
+- 5. Detailed API Reference
 - 🔔 Notifications Policy
 - middleware/auth.js
 - mainPageDoc.md
@@ -89,18 +89,29 @@
 - kit.js
 - environment
 - static/index.js
+- admin.controller.js
 - checkLogin.js
 - auth.test.js
 - motion-init.js
 - logicModels/auth/auth.render.js
+- Booking.controller.js
+- BookingItem.controller.js
+- 8. Frontend Integration Guidelines
+- 11. Known Issues and Important Notes
+- patient.controller.js
+- 7. Important Business Workflows
 - User.apis.js
-- admin/index.js
+- 4. API Modules
 - BookingItem.entity.js
-- DoctorPortfolio.entity.js
-- DoctorWork.entity.js
+- 6. Database Entities and Relationships
+- 9. API Implementation Status
 - logicModels/User/User.render.js
 - auth/index.js
-- Report.entity.js
+- 10. Missing or Incomplete APIs
+- Booking/index.js
+- migrate.js
+- BookingItem/index.js
+- 🗄️ Database
 - doctor/index.js
 - DoctorPortfolio/index.js
 - Notification/index.js
@@ -126,15 +137,15 @@
 
 ## God Nodes (most connected - your core abstractions)
 1. `🏥 Doctory — AI-Powered Smart Clinic System (نظام عيادات ذكي)` - 25 edges
-2. `mongoose` - 19 edges
+2. `mongoose` - 23 edges
 3. `تفاصيل كل صفحة (يجب الالتزام بها)` - 18 edges
 4. `🗺️ Doctory — System Diagrams & Animation Prompts` - 17 edges
-5. `✅ Checklist` - 16 edges
-6. `1. Pages Documentation` - 16 edges
-7. `Doctor Module — Pages` - 15 edges
-8. `Backend Routes & APIs Documentation — Read-Only Audit` - 14 edges
-9. `Doctory — دليل التشغيل واختبار الصفحات (User Tester)` - 14 edges
-10. `scripts` - 13 edges
+5. `ok()` - 16 edges
+6. `✅ Checklist` - 16 edges
+7. `1. Pages Documentation` - 16 edges
+8. `Doctor Module — Pages` - 15 edges
+9. `Backend Routes & APIs Documentation — Read-Only Audit` - 14 edges
+10. `Doctory — دليل التشغيل واختبار الصفحات (User Tester)` - 14 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `3.1 تشغيل MongoDB` --references--> `seed()`  [INFERRED]
@@ -151,15 +162,15 @@
 ## Import Cycles
 - None detected.
 
-## Communities (232 total, 150 thin omitted)
+## Communities (231 total, 136 thin omitted)
 
 ### Community 0 - "logicModels/static/static.render.js"
-Cohesion: 0.09
-Nodes (26): 5.1.1 GET / — Home Page, 5.1.2 GET /about-us — About Page, 5.1.3 GET /contact-us — Contact Page, 5.1.4 GET /faq — FAQ Page, 5.1.5 GET /privacy — Privacy Policy, 5.1.6 GET /terms — Terms & Conditions, 5.1.7 GET /refund — Refund Policy, 5.1 Static Pages (Implemented) (+18 more)
+Cohesion: 0.15
+Nodes (16): 5.1.1 GET / — Home Page, 5.1.2 GET /about-us — About Page, 5.1.3 GET /contact-us — Contact Page, 5.1.4 GET /faq — FAQ Page, 5.1.5 GET /privacy — Privacy Policy, 5.1.6 GET /terms — Terms & Conditions, 5.1.7 GET /refund — Refund Policy, 5.1 Static Pages (Implemented) (+8 more)
 
 ### Community 1 - "Backend Routes & APIs Documentation — Read-Only Audit"
-Cohesion: 0.04
-Nodes (45): 10.1 Critical Missing APIs, 10.2 Partially Missing, 10.3 Inconsistencies, 10. Missing or Incomplete APIs, 11.1 Route Mounting, 11.2 Authentication, 11.3 Database, 11.4 AI Scheduling Prediction (+37 more)
+Cohesion: 0.18
+Nodes (10): 12. API Summary Table, 13. Verification Notes, 1. Backend Architecture Overview, 3.1 Authentication Middleware, 3.2 Authorization Middleware, 3.3 Refresh Token Model, 3. Authentication and Authorization Overview, Backend Routes & APIs Documentation — Read-Only Audit (+2 more)
 
 ### Community 2 - "Patient Pages"
 Cohesion: 0.05
@@ -198,8 +209,8 @@ Cohesion: 0.10
 Nodes (19): 🔐 1. المصادقة (Auth), API, desciption by arabic: إنشاء حساب مستخدم جديد (عميل) وحفظ البيانات مشفرة في قاعدة البيانات., description: صفحة تسجيل الدخول تحتوي على حقول البريد وكلمة المرور ورابط "نسيت كلمة المرور" و "إنشاء حساب"., EX, http method: (GET,POST,PATCH,PUT,DELETE,OPTIONS,TRACE,HEAD), http method: POST, name: login_render (+11 more)
 
 ### Community 11 - "User.controller.js"
-Cohesion: 0.13
-Nodes (19): 5.2.1 PATCH /api/user/profile — Update User Profile, 5.2.2 DELETE /api/user/account — Soft Delete Account, 5.2.3 POST /api/user/upload-image — Upload Profile Image, 5.2.4 POST /api/user/2fa/enable — Enable Two-Factor Authentication, 5.2.5 POST /api/user/2fa/disable — Disable Two-Factor Authentication, 5.2.6 POST /api/user/change-role — Request Role Change, 5.2 User Profile APIs (Controller Implemented, Route Wiring Incomplete), 6.1 Entity Summary (+11 more)
+Cohesion: 0.18
+Nodes (14): 5.2.1 PATCH /api/user/profile — Update User Profile, 5.2.2 DELETE /api/user/account — Soft Delete Account, 5.2.3 POST /api/user/upload-image — Upload Profile Image, 5.2.4 POST /api/user/2fa/enable — Enable Two-Factor Authentication, 5.2.5 POST /api/user/2fa/disable — Disable Two-Factor Authentication, 5.2.6 POST /api/user/change-role — Request Role Change, 5.2 User Profile APIs (Controller Implemented, Route Wiring Incomplete), changeRole() (+6 more)
 
 ### Community 12 - "🗺️ Doctory — System Diagrams & Animation Prompts"
 Cohesion: 0.11
@@ -234,8 +245,8 @@ Cohesion: 0.12
 Nodes (19): allowScripts, bcrypt@6.0.0, author, description, devDependencies, jest@^30.0.0, nodemon@^3.1.0, supertest@^7.1.0 (+11 more)
 
 ### Community 20 - "🏥 Doctory — AI-Powered Smart Clinic System (نظام عيادات ذكي)"
-Cohesion: 0.11
-Nodes (17): 📝 API Documentation Template, Architectural Pattern, 🔐 Authorization Rules, 🤝 Contributing, 📊 Current Implementation Status, 🗄️ Database, 🏥 Doctory — AI-Powered Smart Clinic System (نظام عيادات ذكي), ERD (+9 more)
+Cohesion: 0.13
+Nodes (15): 📝 API Documentation Template, Architectural Pattern, 🔐 Authorization Rules, 🤝 Contributing, 📊 Current Implementation Status, 🏥 Doctory — AI-Powered Smart Clinic System (نظام عيادات ذكي), 📄 License, 📋 Page Documentation Template (+7 more)
 
 ### Community 21 - "database.js"
 Cohesion: 0.14
@@ -251,23 +262,23 @@ Nodes (16): AI Integration — ❌ Not implemented, AI Scheduling Prediction —
 
 ### Community 24 - "server-config.js"
 Cohesion: 0.17
-Nodes (9): cookieParser, express, path, fs, logDir, logFile, path, cookie-parser@^1.4.7 (+1 more)
+Nodes (10): cookieParser, express, path, helmet, cookie-parser@^1.4.7, express@^5.2.1, helmet@^8.3.0, cookie-parser (+2 more)
 
 ### Community 25 - "mongoose"
 Cohesion: 0.17
-Nodes (9): deletionRequestSchema, mongoose, mongoose, predictionLogSchema, mongoose, buildMongoUri(), migrate(), mongoose (+1 more)
+Nodes (8): deletionRequestSchema, mongoose, mongoose, predictionLogSchema, mongoose, reportSchema, mongoose, mongoose
 
 ### Community 26 - "factories.js"
-Cohesion: 0.22
-Nodes (5): bookingSchema, mongoose, createUser(), createDoctor(), crypto
+Cohesion: 0.17
+Nodes (7): doctorPortfolioSchema, mongoose, doctorWorkSchema, mongoose, createUser(), createDoctor(), crypto
 
 ### Community 27 - "seed"
 Cohesion: 0.18
 Nodes (9): mongoose, notificationSchema, mongoose, reviewSchema, bcrypt, buildMongoUri(), crypto, mongoose (+1 more)
 
 ### Community 28 - "dependencies"
-Cohesion: 0.17
-Nodes (12): dependencies, dotenv@^18.0.3, ejs@^6.0.1, express@^5.2.1, mongodb@^7.7.0, mongoose@^9.11.2, speakeasy@^2.0.0, dotenv (+4 more)
+Cohesion: 0.14
+Nodes (14): dependencies, dotenv@^18.0.3, ejs@^6.0.1, mongodb@^7.7.0, mongoose@^9.11.2, node-cron@^4.6.0, nodemailer@^10.0.11, speakeasy@^2.0.0 (+6 more)
 
 ### Community 29 - "1.1 Patient Registration"
 Cohesion: 0.17
@@ -294,8 +305,8 @@ Cohesion: 0.20
 Nodes (10): Admin & Logging, AI (planned), Authentication & Security, CORS, Database (MongoDB only), Email (Nodemailer — critical events only), ⚙️ Environment Variables, Redis (planned — not implemented) (+2 more)
 
 ### Community 35 - "Auth_Final.md"
-Cohesion: 0.22
-Nodes (8): 10. Authorization, 12. Pages / Screens We Need, 13. Authentication Endpoints Summary, Authenticated but not allowed, Authenticated pages, Authentication & Authorization, Not authenticated, Public pages
+Cohesion: 0.14
+Nodes (13): 10. Authorization, 12. Pages / Screens We Need, 13. Authentication Endpoints Summary, 2. Login, Authenticated but not allowed, Authenticated pages, Authentication & Authorization, Common errors (+5 more)
 
 ### Community 36 - "Doctory — دليل التشغيل واختبار الصفحات (User Tester)"
 Cohesion: 0.05
@@ -310,12 +321,12 @@ Cohesion: 0.25
 Nodes (7): 1. Login and Access, 2. Booking Approval, 3. Waiting List and Clinical Work, 4. AI Decision Support, 5. Key Rules, 6. Unresolved Rule, Doctor Module — Flow
 
 ### Community 39 - "upload.js"
-Cohesion: 0.25
-Nodes (7): fs, multer, path, storage, uploadDir, multer@^2.4.0, multer
+Cohesion: 0.14
+Nodes (11): fs, logDir, logFile, path, fs, multer, path, storage (+3 more)
 
 ### Community 40 - "RefreshToken.entity.js"
-Cohesion: 0.22
-Nodes (7): mongoose, refreshTokenSchema, node-cron@^4.6.0, node-cron, cleanupExpiredRefreshTokens(), cron, registerCronJobs()
+Cohesion: 0.29
+Nodes (5): mongoose, refreshTokenSchema, cleanupExpiredRefreshTokens(), cron, registerCronJobs()
 
 ### Community 41 - "scripts"
 Cohesion: 0.15
@@ -361,10 +372,6 @@ Nodes (17): generate_row(), main(), health(), model_info(), predict(), get_loade
 Cohesion: 0.33
 Nodes (6): Scenario 1 — Patient Booking and Consultation, Scenario 2 — Doctor Verification, Scenario 3 — Admin User Management, Scenario 4 — Waiting List, Scenario 5 — Data Deletion Request (Law 151/2020), 📋 Scenarios
 
-### Community 52 - "env-config.js"
-Cohesion: 0.15
-Nodes (5): nodemailer@^10.0.11, nodemailer, mongoose, nodemailer, transporter
-
 ### Community 54 - "4. Prompts"
 Cohesion: 0.40
 Nodes (4): 4.1 Google Stitch master prompt (admin pages), 4.2 Context prompt for team members and AI tools, 4. Prompts, Doctory — Admin Module Documentation
@@ -377,9 +384,9 @@ Nodes (4): EX, pages, 📌 Template لكل صفحة:, الصفحه الرأيس�
 Cohesion: 0.40
 Nodes (5): 11.1 User tries to access a protected page without being logged in, 11.2 Patient tries to access an Admin endpoint, 11.3 Doctor is still PENDING, 11.4 Refresh Token is invalid, 11. Extra Common Scenarios
 
-### Community 57 - "2. Login"
-Cohesion: 0.40
-Nodes (5): 2. Login, Common errors, Endpoint, Scenario, Success
+### Community 57 - "env-config.js"
+Cohesion: 0.16
+Nodes (7): contactAttempts, escapeHtml(), Joi, postContact(), router, nodemailer, transporter
 
 ### Community 58 - "6. Logout"
 Cohesion: 0.40
@@ -405,17 +412,17 @@ Nodes (10): api(), ApiError, confirmDialog(), errorBlock(), html(), reducedMotio
 Cohesion: 0.50
 Nodes (3): Flow Rules, Patient Journey, Patient User Flow
 
-### Community 64 - "helmet.js"
-Cohesion: 0.50
-Nodes (3): helmet, helmet@^8.3.0, helmet
+### Community 64 - "5. Detailed API Reference"
+Cohesion: 0.20
+Nodes (10): 5.3.1 GET /user/profile — Profile Page, 5.3 User Pages (Render Routes — Implemented), 5.4.1 404 Not Found, 5.4.2 500 Server Error, 5.4 Error Pages (Implemented), 5.5.1 Authentication APIs (declared in `routes/auth/index.js` comments only), 5.5.2 Admin APIs (declared in `routes/admin/index.js` comments only), 5.5.3 Other Unmounted Modules (+2 more)
 
 ### Community 65 - "🔔 Notifications Policy"
 Cohesion: 0.50
 Nodes (4): Channels, Events → Channel, 🔔 Notifications Policy, Rules
 
 ### Community 66 - "middleware/auth.js"
-Cohesion: 0.17
-Nodes (8): jwt, router, router, router, router, router, router, router
+Cohesion: 0.13
+Nodes (11): jwt, router, router, router, router, router, router, router (+3 more)
 
 ### Community 68 - "ai"
 Cohesion: 0.18
@@ -448,6 +455,62 @@ Nodes (6): countTo(), reveal(), revealGroup(), revealOne(), setProgress(), wireT
 ### Community 84 - "logicModels/auth/auth.render.js"
 Cohesion: 0.28
 Nodes (3): get2faVerifyRender(), guestPage(), safeNext()
+
+### Community 85 - "Booking.controller.js"
+Cohesion: 0.18
+Nodes (16): BOOKING_ITEM_STATUSES, BOOKING_STATUSES, BOOKING_TYPES, createBooking(), crypto, deleteBooking(), getAvailableSlots(), getBookingById() (+8 more)
+
+### Community 87 - "BookingItem.controller.js"
+Cohesion: 0.17
+Nodes (33): aiService, BOOKING_ITEM_STATUSES, BOOKING_ITEM_TYPES, calculateAge(), calculateDuration(), canAccessBookingItem(), completeBookingItem(), createBookingItem() (+25 more)
+
+### Community 92 - "8. Frontend Integration Guidelines"
+Cohesion: 0.25
+Nodes (8): 8.1 Authentication, 8.2 API Base Path, 8.3 Response Format, 8.4 File Uploads, 8.5 EJS Render Routes, 8.6 Language, 8.7 Important Limitations, 8. Frontend Integration Guidelines
+
+### Community 94 - "11. Known Issues and Important Notes"
+Cohesion: 0.29
+Nodes (7): 11.1 Route Mounting, 11.2 Authentication, 11.3 Database, 11.4 AI Scheduling Prediction, 11.5 Notifications Policy, 11.6 File Upload, 11. Known Issues and Important Notes
+
+### Community 99 - "patient.controller.js"
+Cohesion: 0.16
+Nodes (31): addMedicalHistoryEntry(), cancelBooking(), confirmQueueTurn(), createBooking(), createReview(), crypto, dayBounds(), declineQueueTurn() (+23 more)
+
+### Community 105 - "7. Important Business Workflows"
+Cohesion: 0.33
+Nodes (6): 7.1 User Registration (Planned — Not Implemented), 7.2 Authentication (Planned — Not Implemented), 7.3 2FA Workflow (Implemented for User Module), 7.4 Booking Workflow (Planned — Not Implemented), 7.5 Data Deletion (Law 151/2020) (Planned — Not Implemented), 7. Important Business Workflows
+
+### Community 106 - "User.apis.js"
+Cohesion: 0.29
+Nodes (3): router, router, updateProfileSchema
+
+### Community 107 - "4. API Modules"
+Cohesion: 0.40
+Nodes (5): 4.1 Static Module, 4.2 User Module, 4.3 Unmounted Modules (Declared Only), 4.4 Reference Implementation, 4. API Modules
+
+### Community 108 - "BookingItem.entity.js"
+Cohesion: 0.20
+Nodes (8): bookingSchema, mongoose, bookingItemSchema, mongoose, getQueueState(), mongoose, renderWaitingQueue(), WAITING_STATUSES
+
+### Community 109 - "6. Database Entities and Relationships"
+Cohesion: 0.40
+Nodes (5): 6.1 Entity Summary, 6.2 Key Relationships, 6.3 Fields Returned to Frontend (Safe User Object), 6. Database Entities and Relationships, safeUser()
+
+### Community 110 - "9. API Implementation Status"
+Cohesion: 0.40
+Nodes (5): 9.1 Status Classification Summary, 9.2 Implemented Endpoints (17), 9.3 Declared-Only Endpoints (~55+), 9.4 Missing Implementations, 9. API Implementation Status
+
+### Community 114 - "10. Missing or Incomplete APIs"
+Cohesion: 0.50
+Nodes (4): 10.1 Critical Missing APIs, 10.2 Partially Missing, 10.3 Inconsistencies, 10. Missing or Incomplete APIs
+
+### Community 118 - "migrate.js"
+Cohesion: 0.67
+Nodes (3): buildMongoUri(), migrate(), mongoose
+
+### Community 124 - "🗄️ Database"
+Cohesion: 0.67
+Nodes (3): 🗄️ Database, Doctor Verification Fields, ERD
 
 ### Community 173 - "doctor-layout.ejs"
 Cohesion: 0.12
@@ -483,23 +546,23 @@ Nodes (5): build, build, context, dockerfile, build
 
 ## Knowledge Gaps
 - **2 isolated node(s):** `../layouts/`, `../layouts/`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 977 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **150 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1035 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **136 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `seed()` connect `seed` to `helpers/auth.js`, `Doctory — دليل التشغيل واختبار الصفحات (User Tester)`, `BookingItem.entity.js`, `DoctorPortfolio.entity.js`, `DoctorWork.entity.js`, `factories.js`, `Report.entity.js`, `🚀 Running the Project`?**
-  _High betweenness centrality (0.048) - this node is a cross-community bridge._
+- **Why does `seed()` connect `seed` to `helpers/auth.js`, `Doctory — دليل التشغيل واختبار الصفحات (User Tester)`, `BookingItem.entity.js`, `mongoose`, `factories.js`, `🚀 Running the Project`?**
+  _High betweenness centrality (0.044) - this node is a cross-community bridge._
 - **What connects `../layouts/`, `../layouts/` to the rest of the system?**
   _2 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `logicModels/static/static.render.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.0873015873015873 - nodes in this community are weakly interconnected._
-- **Why does `🏥 Doctory — AI-Powered Smart Clinic System (نظام عيادات ذكي)` connect `🏥 Doctory — AI-Powered Smart Clinic System (نظام عيادات ذكي)` to `🔔 Notifications Policy`, `⚙️ Environment Variables`, `🔗 Page-to-API Index`, `🎯 Project Overview`, `🔌 APIs`, `🤖 AI Scheduling Prediction`, `📋 Scenarios`, `✅ Checklist`, `📄 Pages`, `🚀 Running the Project`?**
-  _High betweenness centrality (0.044) - this node is a cross-community bridge._
-- **Should `Backend Routes & APIs Documentation — Read-Only Audit` be split into smaller, more focused modules?**
-  _Cohesion score 0.043478260869565216 - nodes in this community are weakly interconnected._
 - **Should `Patient Pages` be split into smaller, more focused modules?**
   _Cohesion score 0.045454545454545456 - nodes in this community are weakly interconnected._
+- **Why does `🏥 Doctory — AI-Powered Smart Clinic System (نظام عيادات ذكي)` connect `🏥 Doctory — AI-Powered Smart Clinic System (نظام عيادات ذكي)` to `🔔 Notifications Policy`, `⚙️ Environment Variables`, `🔗 Page-to-API Index`, `Doctory — دليل التشغيل واختبار الصفحات (User Tester)`, `🎯 Project Overview`, `🔌 APIs`, `🤖 AI Scheduling Prediction`, `📄 Pages`, `📋 Scenarios`, `✅ Checklist`, `🗄️ Database`, `🚀 Running the Project`?**
+  _High betweenness centrality (0.029) - this node is a cross-community bridge._
 - **Should `validation.js` be split into smaller, more focused modules?**
   _Cohesion score 0.05263157894736842 - nodes in this community are weakly interconnected._
+- **Should `app` be split into smaller, more focused modules?**
+  _Cohesion score 0.05263157894736842 - nodes in this community are weakly interconnected._
+- **Should `تفاصيل كل صفحة (يجب الالتزام بها)` be split into smaller, more focused modules?**
+  _Cohesion score 0.05405405405405406 - nodes in this community are weakly interconnected._

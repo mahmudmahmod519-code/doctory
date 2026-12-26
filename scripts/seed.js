@@ -91,6 +91,11 @@ async function seed() {
     title: 'Cardiologist',
     phone_number: '+201000000001',
     working_hours: 'Sat-Thu 09:00-14:00',
+    verification_status: 'approved',
+    medical_id_image: '/uploads/medical_id_dr_ahmed.jpg',
+    medical_id_submitted_at: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000), // 30 days ago
+    reviewed_by: adminUser._id,
+    reviewed_at: new Date(Date.now() - 25 * 24 * 60 * 60 * 1000), // 25 days ago
   });
   await DoctorWork.create({
     work_id: crypto.randomUUID(),
@@ -135,6 +140,11 @@ async function seed() {
     title: 'Pediatrician',
     phone_number: '+201000000002',
     working_hours: 'Sun-Wed 10:00-15:00',
+    verification_status: 'approved',
+    medical_id_image: '/uploads/medical_id_dr_sara.jpg',
+    medical_id_submitted_at: new Date(Date.now() - 20 * 24 * 60 * 60 * 1000), // 20 days ago
+    reviewed_by: adminUser._id,
+    reviewed_at: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000), // 15 days ago
   });
   await DoctorWork.create({
     work_id: crypto.randomUUID(),
@@ -147,6 +157,43 @@ async function seed() {
     working_time: '10:00',
   });
   console.log(`✅ Doctor 2 created: ${doctor2User.email} / ${doctor2Password} (Pediatrics)`);
+
+  // ── 3b. Doctor 3: Dr. Hassan (Orthopedics) — PENDING VERIFICATION ──────
+  const doctor3Password = 'Doctor123456!';
+  const doctor3User = await User.create({
+    user_id: crypto.randomUUID(),
+    role: 'doctor',
+    status: 'pending', // pending until admin approves verification
+    name: 'Dr. Hassan Ibrahim',
+    email: 'dr.hassan@doctory.com',
+    password_hash: await bcrypt.hash(doctor3Password, saltRounds),
+    phone: '+201000000003',
+    email_verified: true,
+    enable_2fa: true,
+  });
+  const doctor3Portfolio = await DoctorPortfolio.create({
+    portfolio_id: crypto.randomUUID(),
+    user_id: doctor3User._id,
+    doctor_name: 'Dr. Hassan Ibrahim',
+    specialty: 'Orthopedics',
+    title: 'Orthopedic Surgeon',
+    phone_number: '+201000000003',
+    working_hours: 'Sat-Wed 12:00-18:00',
+    verification_status: 'pending', // waiting for admin review
+    medical_id_image: '/uploads/medical_id_dr_hassan.jpg',
+    medical_id_submitted_at: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000), // 2 days ago
+  });
+  await DoctorWork.create({
+    work_id: crypto.randomUUID(),
+    portfolio_id: doctor3Portfolio._id,
+    status: 'pending',
+    title: 'Bone & Joint Consultation',
+    price: 400,
+    description: 'Musculoskeletal assessment and treatment',
+    duration_session: 30,
+    working_time: '14:00',
+  });
+  console.log(`✅ Doctor 3 created: ${doctor3User.email} / ${doctor3Password} (Orthopedics) — PENDING VERIFICATION`);
 
   // ── 4. Patient 1: Mohamed ─────────────────────────────────────────────
   const patient1Password = 'Patient123456!';
@@ -277,9 +324,10 @@ async function seed() {
 
   console.log('\n✅ Seed completed successfully!');
   console.log('\n🔑 Test Credentials:');
-  console.log(`   Admin:   ${adminEmail} / ${adminPassword}`);
-  console.log(`   Doctor 1: dr.ahmed@doctory.com / ${doctor1Password}`);
-  console.log(`   Doctor 2: dr.sara@doctory.com / ${doctor2Password}`);
+  console.log(`   Admin:    ${adminEmail} / ${adminPassword}`);
+  console.log(`   Doctor 1: dr.ahmed@doctory.com / ${doctor1Password} (✅ Approved)`);
+  console.log(`   Doctor 2: dr.sara@doctory.com / ${doctor2Password} (✅ Approved)`);
+  console.log(`   Doctor 3: dr.hassan@doctory.com / ${doctor3Password} (⏳ Pending verification)`);
   console.log(`   Patient 1: mohamed@doctory.com / ${patient1Password}`);
   console.log(`   Patient 2: sara@doctory.com / ${patient2Password}`);
 

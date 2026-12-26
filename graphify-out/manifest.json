@@ -18,9 +18,9 @@
     "semantic_hash": ""
   },
   "docker-compose.dev.yml": {
-    "mtime": 1795345668.6853306,
-    "seen": 1795345794.9288652,
-    "ast_hash": "aae196fefc3af817bc577151e6026e24",
+    "mtime": 1798301596.2544239,
+    "seen": 1798304252.9498043,
+    "ast_hash": "f33e9cec6df812935a8fc26664fa8b94",
     "semantic_hash": ""
   },
   "docker-compose.yml": {
@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "logicModels/Booking/Booking.controller.js": {
-    "mtime": 1792334644.77362,
-    "seen": 1794599767.9622045,
-    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "mtime": 1798301596.2544239,
+    "seen": 1798304252.9498496,
+    "ast_hash": "7aace1aa56ba7119a976062438ad2438",
     "semantic_hash": ""
   },
   "logicModels/Booking/Booking.render.js": {
@@ -48,9 +48,9 @@
     "semantic_hash": ""
   },
   "logicModels/BookingItem/BookingItem.controller.js": {
-    "mtime": 1792334644.77662,
-    "seen": 1794599767.962208,
-    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "mtime": 1798301596.2544239,
+    "seen": 1798304252.9498773,
+    "ast_hash": "676aa45cc50ca43aaeecd26a3d4a1380",
     "semantic_hash": ""
   },
   "logicModels/BookingItem/BookingItem.render.js": {
@@ -144,9 +144,9 @@
     "semantic_hash": ""
   },
   "logicModels/admin/admin.controller.js": {
-    "mtime": 1792334154.0848465,
-    "seen": 1794599767.962236,
-    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "mtime": 1798301596.2544239,
+    "seen": 1798304252.9502094,
+    "ast_hash": "c2b9127ee692c4cab5c209055369a158",
     "semantic_hash": ""
   },
   "logicModels/admin/admin.render.js": {
@@ -198,9 +198,9 @@
     "semantic_hash": ""
   },
   "logicModels/patient/patient.controller.js": {
-    "mtime": 1792334154.0848465,
-    "seen": 1794599767.9622512,
-    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "mtime": 1798301596.2544239,
+    "seen": 1798304252.950385,
+    "ast_hash": "76244b585022a9488eb36861b3413802",
     "semantic_hash": ""
   },
   "logicModels/patient/patient.render.js": {
@@ -228,9 +228,9 @@
     "semantic_hash": ""
   },
   "middleware/roles.js": {
-    "mtime": 1792330649.6534786,
-    "seen": 1794599767.9622598,
-    "ast_hash": "bca6ccc8ac24393cf0122bb36071e143",
+    "mtime": 1798301596.2544239,
+    "seen": 1798304252.9504814,
+    "ast_hash": "a4315bf3a8a3ada935bb3bd7a6bb98b9",
     "semantic_hash": ""
   },
   "middleware/securityLogger.js": {
@@ -252,9 +252,9 @@
     "semantic_hash": ""
   },
   "models/Booking.entity.js": {
-    "mtime": 1793016600.8846877,
-    "seen": 1794599767.962269,
-    "ast_hash": "0b2f79b8a4a1adebd96bab942339b8b7",
+    "mtime": 1798301596.255424,
+    "seen": 1798304252.9507446,
+    "ast_hash": "b61b8086e5eadd4ca6af01ea1c7890e4",
     "semantic_hash": ""
   },
   "models/BookingItem.entity.js": {
@@ -270,9 +270,9 @@
     "semantic_hash": ""
   },
   "models/DoctorPortfolio.entity.js": {
-    "mtime": 1792334495.7618666,
-    "seen": 1794599767.9622743,
-    "ast_hash": "47cd55c1b5579a0f2608b5a7557f7848",
+    "mtime": 1798302565.4629023,
+    "seen": 1798304252.950792,
+    "ast_hash": "8d23d502beaa7a1e7f42c835c1f520b8",
     "semantic_hash": ""
   },
   "models/DoctorWork.entity.js": {
@@ -318,9 +318,9 @@
     "semantic_hash": ""
   },
   "routes/Booking/Booking.apis.js": {
-    "mtime": 1792334571.0517526,
-    "seen": 1794599767.9622924,
-    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "mtime": 1798301596.255424,
+    "seen": 1798304252.9510784,
+    "ast_hash": "591bdaddf98e384fe271ee3853b254bd",
     "semantic_hash": ""
   },
   "routes/Booking/Booking.render.js": {
@@ -330,9 +330,9 @@
     "semantic_hash": ""
   },
   "routes/Booking/index.js": {
-    "mtime": 1795346966.8431108,
-    "seen": 1796398567.8833728,
-    "ast_hash": "4d07d3e52737abc305fc27d749a40779",
+    "mtime": 1798301596.255424,
+    "seen": 1798304252.9511023,
+    "ast_hash": "326dea2f0eaccff47634d42e41e7f3de",
     "semantic_hash": ""
   },
   "routes/BookingItem/BookingItem.apis.js": {
@@ -342,15 +342,15 @@
     "semantic_hash": ""
   },
   "routes/BookingItem/BookingItem.render.js": {
-    "mtime": 1792334571.0547526,
-    "seen": 1794599767.9622989,
-    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "mtime": 1798301596.255424,
+    "seen": 1798304252.9511266,
+    "ast_hash": "de7849d4eaddfeeac0be0a7c3b6470f7",
     "semantic_hash": ""
   },
   "routes/BookingItem/index.js": {
-    "mtime": 1795345919.91511,
-    "seen": 1795346451.384244,
-    "ast_hash": "a1919b2f87b61934a4fd51be776d3cc5",
+    "mtime": 1798301596.256424,
+    "seen": 1798304252.951128,
+    "ast_hash": "fdb8193fa1d766a57e00a521c51eb660",
     "semantic_hash": ""
   },
   "routes/DeletionRequest/DeletionRequest.apis.js": {
@@ -474,15 +474,15 @@
     "semantic_hash": ""
   },
   "routes/User/index.js": {
-    "mtime": 1796398101.6322894,
-    "seen": 1796398567.883823,
-    "ast_hash": "7c3219ae4171d39e5b68eb8b614fa80d",
+    "mtime": 1798301596.256424,
+    "seen": 1798304252.9515953,
+    "ast_hash": "1b368745425922e9b5c0a2e118af1a30",
     "semantic_hash": ""
   },
   "routes/admin/admin.apis.js": {
-    "mtime": 1792334154.0848465,
-    "seen": 1794599767.9623399,
-    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "mtime": 1798301596.256424,
+    "seen": 1798304252.951597,
+    "ast_hash": "60b7d5e313c7b3f74316483e4d07efbf",
     "semantic_hash": ""
   },
   "routes/admin/admin.render.js": {
@@ -492,9 +492,9 @@
     "semantic_hash": ""
   },
   "routes/admin/index.js": {
-    "mtime": 1795348359.8109396,
-    "seen": 1796398567.883848,
-    "ast_hash": "a7a6779f4beb826e37f9a19837ba84a6",
+    "mtime": 1798301596.256424,
+    "seen": 1798304252.95162,
+    "ast_hash": "37ad8ba3a0851cbe2112035978aa28ba",
     "semantic_hash": ""
   },
   "routes/auth/auth.apis.js": {
@@ -540,21 +540,21 @@
     "semantic_hash": ""
   },
   "routes/index.js": {
-    "mtime": 1795347646.4430988,
-    "seen": 1796398567.8839202,
-    "ast_hash": "1d6096844e283c27a1070c9f106fe03b",
+    "mtime": 1798301596.256424,
+    "seen": 1798304252.9517684,
+    "ast_hash": "99ef7a436ec1c2b4cadb925a7ecd1d26",
     "semantic_hash": ""
   },
   "routes/patient/index.js": {
-    "mtime": 1795348526.74747,
-    "seen": 1796398567.8839214,
-    "ast_hash": "457bee421118ebdcb00466494c259932",
+    "mtime": 1798301596.256424,
+    "seen": 1798304252.9517696,
+    "ast_hash": "21ff99f8bb18df89f325e30e436f70d3",
     "semantic_hash": ""
   },
   "routes/patient/patient.apis.js": {
-    "mtime": 1792334154.0848465,
-    "seen": 1794599767.9623613,
-    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "mtime": 1798301596.256424,
+    "seen": 1798304252.951771,
+    "ast_hash": "23717efad0b75966017e9b3c1a371361",
     "semantic_hash": ""
   },
   "routes/patient/patient.render.js": {
@@ -564,9 +564,9 @@
     "semantic_hash": ""
   },
   "routes/static/index.js": {
-    "mtime": 1795346968.8876517,
-    "seen": 1796398567.8839462,
-    "ast_hash": "1e6badb67cab492122855fcef0003e1c",
+    "mtime": 1798301596.2574239,
+    "seen": 1798304252.9517999,
+    "ast_hash": "f0164b1ab16eee3c6ead8f2b93d8c3be",
     "semantic_hash": ""
   },
   "routes/static/static.render.js": {
@@ -582,9 +582,9 @@
     "semantic_hash": ""
   },
   "scripts/seed.js": {
-    "mtime": 1793018151.3142126,
-    "seen": 1794599767.9623694,
-    "ast_hash": "98624bb661bf163a85915a096ca183fe",
+    "mtime": 1798303385.7106786,
+    "seen": 1798304252.951866,
+    "ast_hash": "3a125b1d35c1913062e051a583577d1e",
     "semantic_hash": ""
   },
   "server.js": {
@@ -1182,9 +1182,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1795346553.4140851,
-    "seen": 1796398567.8849704,
-    "ast_hash": "bddc6c6eb140bbfd297a81644c8467f0",
+    "mtime": 1798303556.4883134,
+    "seen": 1798304252.9555705,
+    "ast_hash": "aa041a11fd363875e0705a38b8a08b5a",
     "semantic_hash": ""
   },
   "docs/04_Prompts.md": {
@@ -1236,9 +1236,9 @@
     "semantic_hash": ""
   },
   "docs/database/databaseDoc.md": {
-    "mtime": 1795346228.7098982,
-    "seen": 1795346451.3871644,
-    "ast_hash": "d0ee1faf4048c10cd5f0bd4427108eb8",
+    "mtime": 1798302937.5883884,
+    "seen": 1798304252.9557598,
+    "ast_hash": "6d48c640315b329889c39be174b7b26d",
     "semantic_hash": ""
   },
   "docs/frontend/01_Scope_and_Pages.md": {
@@ -1871,10 +1871,22 @@
     "ast_hash": "7b7be360d09bd00334facedb4b401298",
     "semantic_hash": ""
   },
+  "logicModels/static/static.controller.js": {
+    "mtime": 1798301596.2544239,
+    "seen": 1798304252.9504094,
+    "ast_hash": "eb62069a690bf0734a1ab7eceeb68240",
+    "semantic_hash": ""
+  },
+  "routes/static/static.apis.js": {
+    "mtime": 1798301596.2574239,
+    "seen": 1798304252.9518015,
+    "ast_hash": "490d29078202baad2ae1965062aaf4c5",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
-    "mtime": 1792843553.627753,
-    "seen": 1794599767.9625814,
-    "ast_hash": "95aaba0e9493a29381a0ed04587668b1",
+    "mtime": 1798301596.255424,
+    "seen": 1798304252.9561565,
+    "ast_hash": "14bab28eec0f738a047dfb23bf1b5263",
     "semantic_hash": ""
   }
 }

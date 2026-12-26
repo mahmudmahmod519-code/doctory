@@ -42,6 +42,31 @@ const doctorPortfolioSchema = new mongoose.Schema(
     working_hours: {
       type: String,
       trim: true
+    },
+    // ── Doctor verification fields ──────────────────────────────────────────
+    verification_status: {
+      type: String,
+      enum: ['pending', 'approved', 'rejected'],
+      default: 'pending',
+      trim: true
+    },
+    medical_id_image: {
+      type: String,
+      trim: true
+    },
+    medical_id_submitted_at: {
+      type: Date
+    },
+    rejection_reason: {
+      type: String,
+      trim: true
+    },
+    reviewed_by: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User'
+    },
+    reviewed_at: {
+      type: Date
     }
   },
   {
@@ -52,5 +77,6 @@ const doctorPortfolioSchema = new mongoose.Schema(
 doctorPortfolioSchema.index({ user_id: 1 });
 doctorPortfolioSchema.index({ portfolio_id: 1 });
 doctorPortfolioSchema.index({ specialty: 1 });
+doctorPortfolioSchema.index({ verification_status: 1 });
 
 module.exports = mongoose.model('DoctorPortfolio', doctorPortfolioSchema);

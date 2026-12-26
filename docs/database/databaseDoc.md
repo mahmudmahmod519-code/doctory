@@ -91,9 +91,15 @@ Stores doctor profile information linked to a user account.
 | `profile_image` | String | | URL to profile image |
 | `phone_number` | String | | Contact phone |
 | `working_hours` | String | | Working hours schedule |
+| `verification_status` | String | enum, default `pending` | `pending` \| `approved` \| `rejected` — doctor verification state |
+| `medical_id_image` | String | | URL to uploaded medical ID image (syndicate ID) |
+| `medical_id_submitted_at` | Date | | Timestamp when medical ID was submitted |
+| `rejection_reason` | String | | Reason for rejection (if rejected) |
+| `reviewed_by` | ObjectId → `users` | | Admin who reviewed the verification |
+| `reviewed_at` | Date | | Timestamp of admin review |
 | `createdAt` / `updatedAt` | Date | | Automatic timestamps |
 
-**Indexes:** `portfolio_id`, `user_id`, `specialty`
+**Indexes:** `portfolio_id`, `user_id`, `specialty`, `verification_status`
 
 ---
 

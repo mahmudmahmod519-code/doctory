@@ -822,6 +822,27 @@ users (1) ───< (N) doctorportfolios (1) ───< (N) doctorworks
    └──< (N) deletionrequests
 ```
 
+### Doctor Verification Fields
+
+The `DoctorPortfolio` collection includes six fields to track the doctor verification workflow (Egyptian Medical Syndicate ID review):
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `verification_status` | String (enum) | `pending` \| `approved` \| `rejected` — current verification state |
+| `medical_id_image` | String | URL to the uploaded medical ID image |
+| `medical_id_submitted_at` | Date | When the doctor submitted their medical ID |
+| `rejection_reason` | String | Reason provided when admin rejects the verification |
+| `reviewed_by` | ObjectId → users | The admin who reviewed and decided |
+| `reviewed_at` | Date | Timestamp of the admin's review decision |
+
+**Workflow:**
+1. Doctor registers and uploads medical ID → `verification_status: 'pending'`
+2. Admin reviews at `/admin/doctors/verification` → approves or rejects
+3. If approved → `verification_status: 'approved'`, doctor can accept bookings
+4. If rejected → `verification_status: 'rejected'`, `rejection_reason` stored, doctor can resubmit
+
+**Index:** `verification_status` is indexed for efficient admin queries.
+
 ---
 
 ## 👥 User Roles & Permissions
