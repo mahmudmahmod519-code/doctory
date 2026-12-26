@@ -10,6 +10,15 @@
 // Note: this file currently contains documentation only — the routers are not mounted yet.
 // ==========================================
 
+
+// ==========================================
+
+const router = require('express').Router();
+
+router.use('/api/bookings', require('./Booking.apis.js'));
+
+module.exports = router;
+
 // ==========================================
 // RENDER ROUTES (EJS Pages)
 // ==========================================
@@ -95,4 +104,5 @@
 // Business rules:
 // - deleted_at is set and the session disappears from every list unless include_deleted=true is passed.
 // - 409 when the session still has accepted items — cancel the session first.
+
 // Requires authentication (admin).
